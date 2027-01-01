@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ompa Lab — Tiny Papercraft "What If?" Science</title>
+<meta name="description" content="Cute papercraft stop-motion science archive explaining the real physics behind @0mpa_l00mpa Reels. Episode 01: What if you stepped into space with no suit?">
+<meta property="og:title" content="Ompa Lab — No Suit in Space? (EP.01)">
+<meta property="og:description" content="Watch the 30-second papercraft Reel and explore the real NASA-backed science in English & Korean.">
+<meta property="og:image" content="ep01-poster.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+/*
+  Three things this page could be:
+  1. A wooden museum diorama cabinet filled with folded-paper models and brass plaques
+  2. A midnight blue starry mobile hung with origami paper stars and cream field-note cards
+  3. A glossy white lab binder with clear plastic sleeves and stamped stickers
+
+  Chosen: #2 — a midnight origami diorama box (`#101D38`) hanging cream folded-paper field-note cards (`#FAF6EE`)
+  with thin gold thread accents (`#F3C969`), directly matching @0mpa_l00mpa's papercraft stop-motion world.
+*/
+
+:root {
+  --sky: #101D38;
+  --sky-deep: #0A1326;
+  --sky-card: #18294A;
+  --paper: #FAF6EE;
+  --paper-alt: #F1EBDD;
+  --ink: #1B2436;
+  --ink-soft: #4F5A6E;
+  --gold: #F3C969;
+  --mint: #3B9E8C;
+  --coral: #D95D4E;
+  --line: rgba(27, 36, 54, 0.12);
+  --shadow: 0 12px 28px rgba(4, 10, 24, 0.34);
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--sky);
+  color: var(--paper);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(86, 132, 209, 0.24), transparent 36%),
+    radial-gradient(circle at 86% 18%, rgba(243, 201, 105, 0.14), transparent 28%),
+    linear-gradient(180deg, #132445 0%, var(--sky) 46%, var(--sky-deep) 100%);
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 18px 0;
+  position: relative;
+}
+
+/* Hanging origami stars */
+.stars-decor {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  width: 140px;
+  height: 110px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
+  line-height: 1.05;
+  letter-spacing: 0.2px;
+  color: #FFFFFF;
+}
+
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: rgba(250, 246, 238, 0.76);
+}
+
+.lang-toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: "Pretendard", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 13px;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn.active {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.lang-btn:active { transform: scale(0.95); }
+
+/* Episode shelf */
+.shelf-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.4px;
+  margin: 0 0 10px;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.ep-pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(250, 246, 238, 0.85);
+  border-radius: 16px;
+  padding: 12px 10px;
+  text-align: left;
+  cursor: pointer;
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.ep-pill.active {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--gold);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.ep-pill.soon {
+  opacity: 0.56;
+  cursor: default;
+  border-style: dashed;
+}
+
+.ep-pill .ep-num {
+  font-family: "Jua", sans-serif;
+  font-size: 13px;
+  opacity: 0.78;
+}
+
+.ep-pill .ep-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 4px;
+  word-break: keep-all;
+}
+
+/* Main two-column layout on wide screens */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 780px) {
+  .stage {
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .video-column {
+    position: sticky;
+    top: 18px;
+  }
+}
+
+/* Video card */
+.video-card {
+  background: var(--sky-card);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 540px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #081020;
+}
+
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #081020;
+}
+
+.slide-caption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 34px;
+  background: rgba(10, 19, 38, 0.72);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.slide-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  z-index: 2;
+}
+
+.slide-dot {
+  appearance: none;
+  border: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.slide-dot.active {
+  width: 22px;
+  background: var(--gold);
+}
+
+.video-meta {
+  padding: 12px 4px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.video-meta .meta-title {
+  font-family: "Jua", sans-serif;
+  font-size: 19px;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.video-meta .meta-sub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: rgba(250, 246, 238, 0.72);
+}
+
+.ig-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: #1A1F2B;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 9px 12px;
+  min-height: 38px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Cream paper field-note sheet */
+.paper-sheet {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.paper-sheet::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-width: 0 28px 28px 0;
+  border-style: solid;
+  border-color: var(--sky) var(--sky) var(--paper-alt) var(--paper-alt);
+  box-shadow: -3px 3px 8px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.ep-headline {
+  margin: 0 28px 8px 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 26px;
+  line-height: 1.22;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.ep-lead {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+/* Key metric strip */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  background: var(--paper-alt);
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.stat-val {
+  font-family: "Jua", sans-serif;
+  font-size: 20px;
+  color: #16294D;
+  line-height: 1.1;
+}
+
+.stat-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  line-height: 1.25;
+}
+
+/* Accordion science cards */
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.note-card {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: #FFFFFF;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.note-card.open {
+  border-color: #2A4B87;
+}
+
+.note-trigger {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  padding: 14px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  min-height: 58px;
+  color: var(--ink);
+}
+
+.note-trigger:active { background: #F5F1E8; }
+
+.note-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.note-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: #1B315E;
+  color: #FFFFFF;
+  font-family: "Jua", sans-serif;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.note-q {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.note-arrow {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--ink-soft);
+  transition: transform 0.2s ease;
+}
+
+.note-card.open .note-arrow {
+  transform: rotate(180deg);
+}
+
+.note-body {
+  display: none;
+  padding: 0 15px 16px;
+  border-top: 1px dashed var(--line);
+}
+
+.note-card.open .note-body {
+  display: block;
+}
+
+.note-verdict {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.verdict-myth { background: #FCE6E2; color: #9E2D20; }
+.verdict-fact { background: #DEF3EC; color: #176652; }
+.verdict-warn { background: #FDF1D2; color: #7C5808; }
+
+.note-p {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #2A3448;
+  word-break: keep-all;
+}
+
+.note-photo {
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--sky-deep);
+}
+
+.note-photo img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+.note-photo-cap {
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: var(--paper-alt);
+}
+
+/* Real NASA box */
+.nasa-box {
+  background: #EEF2FA;
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 22px;
+}
+
+.nasa-box h3 {
+  margin: 0 0 6px;
+  font-family: "Jua", sans-serif;
+  font-size: 17px;
+  color: #16294D;
+}
+
+.nasa-box p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: #2A3448;
+  word-break: keep-all;
+}
+
+/* Quiz section */
+.quiz-wrap {
+  background: var(--paper-alt);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.quiz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.quiz-head h3 {
+  margin: 0;
+  font-family: "Jua", sans-serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.quiz-score {
+  font-size: 12px;
+  font-weight: 800;
+  color: #16294D;
+  background: #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.quiz-item {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 13px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+}
+
+.quiz-item:last-child { margin-bottom: 0; }
+
+.quiz-q {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.quiz-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quiz-btn {
+  appearance: none;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Pretendard", sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  min-height: 44px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.quiz-btn:active { transform: scale(0.96); }
+
+.quiz-btn.right {
+  background: #DEF3EC;
+  border-color: var(--mint);
+  color: #135847;
+}
+
+.quiz-btn.wrong {
+  background: #FCE6E2;
+  border-color: var(--coral);
+  color: #8F251A;
+}
+
+.quiz-feedback {
+  margin: 9px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #2A3448;
+  display: none;
+}
+
+.quiz-feedback.show { display: block; }
+
+/* Sources & footer */
+.sources {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.sources a {
+  color: #1E4287;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-cta {
+  margin-top: 18px;
+  background: var(--sky-card);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 15px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-cta p {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(250, 246, 238, 0.88);
+  line-height: 1.45;
+}
+
+.add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .shelf { gap: 8px; }
+  .ep-pill { padding: 10px 8px; }
+  .ep-pill .ep-name { font-size: 12px; }
+  .paper-sheet { padding: 18px 16px; }
+  .ep-headline { font-size: 23px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg class="stars-decor" viewBox="0 0 140 110" fill="none" aria-hidden="true">
+    <line x1="34" y1="0" x2="34" y2="42" stroke="#F3C969" stroke-opacity="0.45" stroke-width="1"/>
+    <path d="M34 40 L37.5 49 L46 52 L37.5 55 L34 64 L30.5 55 L22 52 L30.5 49 Z" fill="#F3C969" opacity="0.9"/>
+    <line x1="88" y1="0" x2="88" y2="24" stroke="#FAF6EE" stroke-opacity="0.35" stroke-width="1"/>
+    <path d="M88 22 L90.2 27.8 L96 30 L90.2 32.2 L88 38 L85.8 32.2 L80 30 L85.8 27.8 Z" fill="#FAF6EE" opacity="0.85"/>
+    <line x1="120" y1="0" x2="120" y2="62" stroke="#F3C969" stroke-opacity="0.3" stroke-width="1"/>
+    <circle cx="120" cy="64" r="4" fill="#F3C969" opacity="0.7"/>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="ep01-poster.jpg" alt="Ompa Lab mascot">
+      </div>
+      <div class="brand-text">
+        <h1>Ompa Lab</h1>
+        <p data-i18n="tagline">Tiny papercraft "What If?" science</p>
+      </div>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="btnEn">EN</button>
+      <button type="button" class="lang-btn" id="btnKo">한국어</button>
+    </div>
+  </header>
+
+  <p class="shelf-label" data-i18n="shelfLabel">EXPERIMENTS · EPISODE ARCHIVE</p>
+  <nav class="shelf" aria-label="Episodes">
+    <button type="button" class="ep-pill active" aria-current="page">
+      <span class="ep-num">EP.01</span>
+      <span class="ep-name" data-i18n="ep1Short">No Suit in Space?</span>
+    </button>
+    <div class="ep-pill soon">
+      <span class="ep-num">EP.02</span>
+      <span class="ep-name" data-i18n="comingSoon">Coming Soon</span>
+    </div>
+    <div class="ep-pill soon">
+      <span class="ep-num">EP.03</span>
+      <span class="ep-name" data-i18n="comingSoon">Coming Soon</span>
+    </div>
+  </nav>
+
+  <main class="stage">
+    <section class="video-column">
+      <div class="video-card">
+        <div class="video-frame" id="storyFrame">
+          <video controls playsinline preload="metadata" poster="ep01-poster.jpg" aria-label="EP.01 No Suit in Space papercraft Reel">
+            <source src="ep01-space.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+        </div>
+        <div class="video-meta">
+          <div>
+            <p class="meta-title" data-i18n="videoTitle">EP.01 · 30s Reel</p>
+            <p class="meta-sub">@0mpa_l00mpa</p>
+          </div>
+          <a class="ig-link" href="https://www.instagram.com/0mpa_l00mpa/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-sheet">
+      <h2 class="ep-headline" data-i18n="ep1Headline">What if you stepped into space with no suit?</h2>
+      <p class="ep-lead" data-i18n="ep1Lead">Sci-fi movies love instant explosions and frozen statues. Real physics is actually much gentler—for the first few seconds.</p>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val">0 atm</div>
+          <div class="stat-lbl" data-i18n="stat1Lbl">Outside pressure</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">~15 s</div>
+          <div class="stat-lbl" data-i18n="stat2Lbl">Conscious time</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">~90 s</div>
+          <div class="stat-lbl" data-i18n="stat3Lbl">Rescue window</div>
+        </div>
+      </div>
+
+      <div class="notes-list" id="notesList">
+        <article class="note-card open">
+          <button type="button" class="note-trigger" aria-expanded="true">
+            <span class="note-left">
+              <span class="note-badge">1</span>
+              <span class="note-q" data-i18n="n1q">Would your body explode?</span>
+            </span>
+            <svg class="note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="note-body">
+            <span class="note-verdict verdict-myth" data-i18n="n1v">MYTH BUSTED</span>
+            <p class="note-p" data-i18n="n1p">Human skin and connective tissue are surprisingly stretchy and strong—strong enough to hold your internal fluids inside even in a hard vacuum. Your blood also stays liquid because your blood vessels keep it pressurized above the boiling threshold at body temperature (37 °C).</p>
+          </div>
+        </article>
+
+        <article class="note-card">
+          <button type="button" class="note-trigger" aria-expanded="false">
+            <span class="note-left">
+              <span class="note-badge">2</span>
+              <span class="note-q" data-i18n="n2q">Why does your hand puff up?</span>
+            </span>
+            <svg class="note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="note-body">
+            <span class="note-verdict verdict-fact" data-i18n="n2v">SCIENCE FACT · EBULLISM</span>
+            <p class="note-p" data-i18n="n2p">Without air pressure pressing down on you, water vapor forms inside soft tissues under the skin—a process called ebullism. Your body could temporarily puff up to roughly twice its normal size (just like our marshmallow hand in the video!), and moisture on your tongue can fizz and boil away.</p>
+            <div class="note-photo">
+              <img src="ep01-hand.jpg" alt="Papercraft scientist looking at puffed hand">
+              <div class="note-photo-cap" data-i18n="n2cap">Scene from EP.01 — low-pressure swelling makes the hand look puffy, not burst.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="note-card">
+          <button type="button" class="note-trigger" aria-expanded="false">
+            <span class="note-left">
+              <span class="note-badge">3</span>
+              <span class="note-q" data-i18n="n3q">Should you hold your breath?</span>
+            </span>
+            <svg class="note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="note-body">
+            <span class="note-verdict verdict-warn" data-i18n="n3v">NEVER DO THIS</span>
+            <p class="note-p" data-i18n="n3p">Holding your breath is the fastest way to hurt your lungs. When outside pressure drops to zero, trapped air inside your chest expands rapidly and can tear delicate lung tissue. In space, oxygen leaves your blood in reverse through your lungs—so you lose consciousness in about 12 to 15 seconds from lack of oxygen.</p>
+          </div>
+        </article>
+
+        <article class="note-card">
+          <button type="button" class="note-trigger" aria-expanded="false">
+            <span class="note-left">
+              <span class="note-badge">4</span>
+              <span class="note-q" data-i18n="n4q">Do you freeze solid right away?</span>
+            </span>
+            <svg class="note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="note-body">
+            <span class="note-verdict verdict-myth" data-i18n="n4v">MYTH BUSTED</span>
+            <p class="note-p" data-i18n="n4p">Space has almost no air molecules to carry heat away from your skin by conduction or convection. You only lose heat slowly through infrared radiation (and evaporative cooling around your mouth and nose)—so you would not snap-freeze like an ice cube.</p>
+            <div class="note-photo">
+              <img src="ep01-rescue.jpg" alt="Robot arm catching the papercraft scientist in space">
+              <div class="note-photo-cap" data-i18n="n4cap">Getting back into a pressurized cabin quickly makes survival possible.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="nasa-box">
+        <h3 data-i18n="nasaTitle">Real-Life Case · NASA 1965</h3>
+        <p data-i18n="nasaBody">During a spacesuit test at NASA's Johnson Space Center in 1965, a technician's hose accidentally disconnected inside a vacuum chamber. He stayed conscious for about 14 seconds, then passed out—his last memory was saliva fizzing on his tongue. Repressurization started within 15 seconds, and he woke up around 27–30 seconds later with temporary loss of taste for four days, otherwise unharmed.</p>
+      </aside>
+
+      <div class="quiz-wrap">
+        <div class="quiz-head">
+          <h3 data-i18n="quizTitle">Quick True / False Check</h3>
+          <span class="quiz-score" id="quizScore">0 / 3</span>
+        </div>
+
+        <div class="quiz-item" data-q="q1" data-ans="false">
+          <p class="quiz-q" data-i18n="q1">1. In outer space without a suit, your body instantly explodes.</p>
+          <div class="quiz-btns">
+            <button type="button" class="quiz-btn" data-val="true" data-i18n="btnTrue">True</button>
+            <button type="button" class="quiz-btn" data-val="false" data-i18n="btnFalse">False</button>
+          </div>
+          <p class="quiz-feedback" data-i18n="q1fb">False! Your skin and blood vessels are strong enough to keep everything together.</p>
+        </div>
+
+        <div class="quiz-item" data-q="q2" data-ans="false">
+          <p class="quiz-q" data-i18n="q2">2. Holding your breath helps you survive longer in a vacuum.</p>
+          <div class="quiz-btns">
+            <button type="button" class="quiz-btn" data-val="true" data-i18n="btnTrue">True</button>
+            <button type="button" class="quiz-btn" data-val="false" data-i18n="btnFalse">False</button>
+          </div>
+          <p class="quiz-feedback" data-i18n="q2fb">False! Expanding trapped air can damage your lungs right away.</p>
+        </div>
+
+        <div class="quiz-item" data-q="q3" data-ans="true">
+          <p class="quiz-q" data-i18n="q3">3. You stay conscious for roughly 12–15 seconds before blacking out.</p>
+          <div class="quiz-btns">
+            <button type="button" class="quiz-btn" data-val="true" data-i18n="btnTrue">True</button>
+            <button type="button" class="quiz-btn" data-val="false" data-i18n="btnFalse">False</button>
+          </div>
+          <p class="quiz-feedback" data-i18n="q3fb">True! That's how long it takes oxygen-depleted blood to reach your brain.</p>
+        </div>
+      </div>
+
+      <footer class="sources">
+        <strong data-i18n="srcLabel">Sources</strong> ·
+        <a href="https://imagine.gsfc.nasa.gov/ask_astro/answers/970603.inc" target="_blank" rel="noopener">NASA GSFC</a> ·
+        <a href="https://www.scientificamerican.com/article/survival-in-space-unprotected-possible/" target="_blank" rel="noopener">Scientific American (2008)</a> ·
+        <a href="https://aerospaceweb.org/question/atmosphere/q0291.shtml" target="_blank" rel="noopener">Aerospaceweb</a>
+      </footer>
+    </section>
+  </main>
+
+  <div class="footer-cta">
+    <p data-i18n="ctaText">New papercraft "What If?" experiments drop every Tue &amp; Fri on Instagram.</p>
+    <a class="add-btn" href="https://www.instagram.com/0mpa_l00mpa/" target="_blank" rel="noopener" data-i18n="ctaBtn">Follow @0mpa_l00mpa</a>
+  </div>
+</div>
+
+<script>
+const COPY = {
+  en: {
+    slides: [
+      '1 / 4 · Floating out with no suit',
+      '2 / 4 · Low pressure puffs up the hand',
+      '3 / 4 · Caught by the rescue arm',
+      '4 / 4 · Safe back inside the cabin'
+    ],
+    tagline: 'Tiny papercraft "What If?" science',
+    shelfLabel: 'EXPERIMENTS · EPISODE ARCHIVE',
+    ep1Short: 'No Suit in Space?',
+    comingSoon: 'Coming Soon',
+    videoTitle: 'EP.01 · 30s Reel',
+    ep1Headline: 'What if you stepped into space with no suit?',
+    ep1Lead: 'Sci-fi movies love instant explosions and frozen statues. Real physics is actually much gentler—for the first few seconds.',
+    stat1Lbl: 'Outside pressure',
+    stat2Lbl: 'Conscious time',
+    stat3Lbl: 'Rescue window',
+    n1q: 'Would your body explode?',
+    n1v: 'MYTH BUSTED',
+    n1p: 'Human skin and connective tissue are surprisingly stretchy and strong—strong enough to hold your internal fluids inside even in a hard vacuum. Your blood also stays liquid because your blood vessels keep it pressurized above the boiling threshold at body temperature (37 °C).',
+    n2q: 'Why does your hand puff up?',
+    n2v: 'SCIENCE FACT · EBULLISM',
+    n2p: 'Without air pressure pressing down on you, water vapor forms inside soft tissues under the skin—a process called ebullism. Your body could temporarily puff up to roughly twice its normal size (just like our marshmallow hand in the video!), and moisture on your tongue can fizz and boil away.',
+    n2cap: 'Scene from EP.01 — low-pressure swelling makes the hand look puffy, not burst.',
+    n3q: 'Should you hold your breath?',
+    n3v: 'NEVER DO THIS',
+    n3p: 'Holding your breath is the fastest way to hurt your lungs. When outside pressure drops to zero, trapped air inside your chest expands rapidly and can tear delicate lung tissue. In space, oxygen leaves your blood in reverse through your lungs—so you lose consciousness in about 12 to 15 seconds from lack of oxygen.',
+    n4q: 'Do you freeze solid right away?',
+    n4v: 'MYTH BUSTED',
+    n4p: 'Space has almost no air molecules to carry heat away from your skin by conduction or convection. You only lose heat slowly through infrared radiation (and evaporative cooling around your mouth and nose)—so you would not snap-freeze like an ice cube.',
+    n4cap: 'Getting back into a pressurized cabin quickly makes survival possible.',
+    nasaTitle: 'Real-Life Case · NASA 1965',
+    nasaBody: "During a spacesuit test at NASA's Johnson Space Center in 1965, a technician's hose accidentally disconnected inside a vacuum chamber. He stayed conscious for about 14 seconds, then passed out—his last memory was saliva fizzing on his tongue. Repressurization started within 15 seconds, and he woke up around 27–30 seconds later with temporary loss of taste for four days, otherwise unharmed.",
+    quizTitle: 'Quick True / False Check',
+    q1: '1. In outer space without a suit, your body instantly explodes.',
+    q1fb: 'False! Your skin and blood vessels are strong enough to keep everything together.',
+    q2: '2. Holding your breath helps you survive longer in a vacuum.',
+    q2fb: 'False! Expanding trapped air can damage your lungs right away.',
+    q3: '3. You stay conscious for roughly 12–15 seconds before blacking out.',
+    q3fb: "True! That's how long it takes oxygen-depleted blood to reach your brain.",
+    btnTrue: 'True',
+    btnFalse: 'False',
+    srcLabel: 'Sources',
+    ctaText: 'New papercraft "What If?" experiments drop every Tue & Fri on Instagram.',
+    ctaBtn: 'Follow @0mpa_l00mpa'
+  },
+  ko: {
+    slides: [
+      '1 / 4 · 우주복 없이 우주 밖으로!',
+      '2 / 4 · 기압이 없어 손이 몽글몽글',
+      '3 / 4 · 구조 로봇 팔이 낚아채요',
+      '4 / 4 · 우주선 안에서 무사히 눈뜸!'
+    ],
+    tagline: '종이로 접어 보는 ‘만약에’ 과학 실험실',
+    shelfLabel: '실험실 · 에피소드 아카이브',
+    ep1Short: '우주에 맨몸으로 가면?',
+    comingSoon: '다음 화 준비 중',
+    videoTitle: 'EP.01 · 30초 릴스',
+    ep1Headline: '만약 우주에 맨몸으로 나가면 어떻게 될까?',
+    ep1Lead: '영화에선 바로 몸이 터지거나 얼어붙곤 하죠. 실제 과학은 처음 몇 초 동안은 생각보다 훨씬 조용해요.',
+    stat1Lbl: '외부 기압',
+    stat2Lbl: '의식 유지 시간',
+    stat3Lbl: '구조 골든타임',
+    n1q: '정말 몸이 풍선처럼 터질까?',
+    n1v: '영화 속 오해',
+    n1p: '사람의 피부와 조직은 생각보다 아주 질기고 탄탄해서, 진공 상태에서도 몸 안쪽을 단단히 붙잡아 줘요. 혈액도 혈관이 일정한 압력을 유지해 주기 때문에 체온(37℃)에서 보글보글 끓지 않고 액체 상태로 그대로 있습니다.',
+    n2q: '왜 손이 몽글몽글 부풀어 오를까?',
+    n2v: '과학 팩트 · 비등 현상(Ebullism)',
+    n2p: '바깥에서 눌러 주는 공기가 사라지면 피부 아래 부드러운 조직 속 수분이 기체로 바뀌며 부풀어 올라요. 영상 속 마시멜로 손처럼 일시적으로 몸이 최대 두 배 가까이 커질 수 있고, 혀 위의 침 같은 바깥 수분은 보글거리며 증발할 수 있어요.',
+    n2cap: '1화 장면 — 기압이 사라지면 터지는 대신 손이 몽글몽글 부풀어요.',
+    n3q: '우주에선 숨을 참는 게 좋을까?',
+    n3v: '절대 금지',
+    n3p: '숨을 참으면 폐 안에 갇힌 공기가 갑자기 팽창해서 폐 조직이 크게 다칠 수 있어요. 또 진공에선 폐를 통해 오히려 혈액 속 산소가 밖으로 빠져나가기 때문에, 약 12~15초 안에 뇌에 산소가 부족해져 정신을 잃게 됩니다.',
+    n4q: '들어가자마자 얼음처럼 얼어붙을까?',
+    n4v: '영화 속 오해',
+    n4p: '우주는 춥지만 공기가 거의 없어서 열을 빠르게 빼앗아 갈 매개체가 없어요. 적외선 복사 등으로 천천히 식기 때문에(입·코 주변만 증발 냉각으로 차가워짐), 만화처럼 순식간에 얼어붙지는 않아요.',
+    n4cap: '로봇 팔처럼 빠르게 압력이 있는 실내로 돌아오면 살 수 있어요.',
+    nasaTitle: '실제 사례 · NASA 1965년 진공실 사고',
+    nasaBody: '1965년 NASA 존슨 우주센터에서 우주복 테스트 중 호스가 빠지며 기술자가 거의 진공 상태에 노출됐어요. 약 14초 동안 의식이 있었고 마지막 기억은 “혀 위의 침이 끓는 느낌”이었대요. 15초 만에 다시 공기를 채우기 시작해 약 27~30초 뒤 깨어났고, 4일간 미각이 둔해진 것 외엔 무사히 회복했습니다.',
+    quizTitle: 'O / X 미니 퀴즈',
+    q1: '1. 우주에 우주복 없이 나가면 몸이 즉시 폭발한다.',
+    q1fb: 'X! 피부와 혈관이 충분히 튼튼해서 영화처럼 터지지 않아요.',
+    q2: '2. 우주에선 숨을 꽉 참으면 더 오래 버틸 수 있다.',
+    q2fb: 'X! 갇힌 공기가 팽창해서 폐가 바로 다칠 수 있어요.',
+    q3: '3. 약 12~15초 정도는 의식을 유지할 수 있다.',
+    q3fb: 'O! 산소가 빠진 피가 뇌에 도착하기까지 걸리는 시간이에요.',
+    btnTrue: 'O · 맞아요',
+    btnFalse: 'X · 아니에요',
+    srcLabel: '참고 자료',
+    ctaText: '새로운 종이공예 ‘만약에’ 실험은 매주 화·금 인스타그램에 올라와요.',
+    ctaBtn: '@0mpa_l00mpa 팔로우하기'
+  }
+};
+
+let currentLang = sessionStorage.getItem('ompa_lang') === 'ko' ? 'ko' : 'en';
+
+function applyLang(lang) {
+  currentLang = lang;
+  sessionStorage.setItem('ompa_lang', lang);
+  document.documentElement.lang = lang;
+  document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+  document.getElementById('btnKo').classList.toggle('active', lang === 'ko');
+  const dict = COPY[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+  if (typeof showSlide === 'function' && typeof slideIdx === 'number' && slideCap) {
+    slideCap.textContent = dict.slides[slideIdx];
+  }
+}
+
+document.getElementById('btnEn').addEventListener('click', () => applyLang('en'));
+document.getElementById('btnKo').addEventListener('click', () => applyLang('ko'));
+
+// Accordion behavior
+document.querySelectorAll('.note-card .note-trigger').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.note-card');
+    const isOpen = card.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+});
+
+// Quiz state (one localStorage key per question)
+function updateQuizScore() {
+  let correct = 0;
+  document.querySelectorAll('.quiz-item').forEach(item => {
+    const q = item.getAttribute('data-q');
+    const ans = item.getAttribute('data-ans');
+    const saved = localStorage.getItem('ompa_ep01_' + q);
+    const fb = item.querySelector('.quiz-feedback');
+    item.querySelectorAll('.quiz-btn').forEach(b => {
+      b.classList.remove('right', 'wrong');
+      if (saved === b.getAttribute('data-val')) {
+        b.classList.add(saved === ans ? 'right' : 'wrong');
+      }
+    });
+    if (saved) {
+      fb.classList.add('show');
+      if (saved === ans) correct += 1;
+    } else {
+      fb.classList.remove('show');
+    }
+  });
+  document.getElementById('quizScore').textContent = correct + ' / 3';
+}
+
+document.querySelectorAll('.quiz-item .quiz-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.quiz-item');
+    const q = item.getAttribute('data-q');
+    const val = btn.getAttribute('data-val');
+    localStorage.setItem('ompa_ep01_' + q, val);
+    updateQuizScore();
+  });
+});
+
+applyLang(currentLang);
+updateQuizScore();
+</script>
+</body>
+</html>
