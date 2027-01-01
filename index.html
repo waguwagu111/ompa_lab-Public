@@ -2,12 +2,13 @@
 <html lang="en" data-wide>
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ompa Lab — Tiny Papercraft "What If?" Science</title>
-<meta name="description" content="Cute papercraft stop-motion science archive explaining the real physics behind @0mpa_l00mpa Reels. Episode 01: What if you stepped into space with no suit?">
-<meta property="og:title" content="Ompa Lab — No Suit in Space? (EP.01)">
-<meta property="og:description" content="Watch the 30-second papercraft Reel and explore the real NASA-backed science in English & Korean.">
-<meta property="og:image" content="ep01-poster.jpg">
+<meta name="description" content="Cute papercraft stop-motion science archive explaining the real physics behind @0mpa_l00mpa Reels. EP.02: What if you shrink to ant size? EP.01: What if you stepped into space with no suit?">
+<meta property="og:title" content="Ompa Lab — What if you shrink to ant size? (EP.02)">
+<meta property="og:description" content="Watch the 34-second papercraft Reel and explore the square-cube law, ant terminal velocity and water surface tension in English & Korean.">
+<meta property="og:image" content="ep02-poster.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -222,8 +223,17 @@ body {
   word-break: keep-all;
 }
 
-/* Main two-column layout on wide screens */
-.stage {
+/* Episode panels & two-column layout on wide screens */
+.ep-panel[hidden] { display: none; }
+
+@keyframes epIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.ep-panel:not([hidden]) { animation: epIn 0.22s ease; }
+
+.ep-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
@@ -231,7 +241,7 @@ body {
 }
 
 @media (min-width: 780px) {
-  .stage {
+  .ep-grid {
     grid-template-columns: 330px minmax(0, 1fr);
     gap: 24px;
   }
@@ -240,6 +250,25 @@ body {
     top: 18px;
   }
 }
+
+.new-tag {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: #1A1F2B;
+  font-family: "Pretendard", sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  vertical-align: 1px;
+}
+
+.ep-pill:not(.soon):hover { background: rgba(255, 255, 255, 0.16); }
+.ep-pill.active:hover { background: var(--paper); }
+.ep-pill:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ep-pill.soon:hover { background: rgba(255, 255, 255, 0.08); }
 
 /* Video card */
 .video-card {
@@ -718,6 +747,17 @@ body {
   white-space: nowrap;
 }
 
+.copyright {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(250, 246, 238, 0.14);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgba(250, 246, 238, 0.66);
+  word-break: keep-all;
+}
+
 @media (max-width: 480px) {
   .shelf { gap: 8px; }
   .ep-pill { padding: 10px 8px; }
@@ -741,7 +781,7 @@ body {
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">
-        <img src="ep01-poster.jpg" alt="Ompa Lab mascot">
+        <img src="ep02-poster.jpg" alt="Ompa Lab mascot">
       </div>
       <div class="brand-text">
         <h1>Ompa Lab</h1>
@@ -755,15 +795,15 @@ body {
   </header>
 
   <p class="shelf-label" data-i18n="shelfLabel">EXPERIMENTS · EPISODE ARCHIVE</p>
-  <nav class="shelf" aria-label="Episodes">
-    <button type="button" class="ep-pill active" aria-current="page">
+  <nav class="shelf" role="tablist" aria-label="Episodes">
+    <button type="button" class="ep-pill" id="tabEp01" role="tab" aria-selected="false" aria-controls="panelEp01" data-target="ep01">
       <span class="ep-num">EP.01</span>
       <span class="ep-name" data-i18n="ep1Short">No Suit in Space?</span>
     </button>
-    <div class="ep-pill soon">
-      <span class="ep-num">EP.02</span>
-      <span class="ep-name" data-i18n="comingSoon">Coming Soon</span>
-    </div>
+    <button type="button" class="ep-pill active" id="tabEp02" role="tab" aria-selected="true" aria-controls="panelEp02" data-target="ep02">
+      <span class="ep-num">EP.02<span class="new-tag">NEW</span></span>
+      <span class="ep-name" data-i18n="ep2Short">Shrink to Ant Size?</span>
+    </button>
     <div class="ep-pill soon">
       <span class="ep-num">EP.03</span>
       <span class="ep-name" data-i18n="comingSoon">Coming Soon</span>
@@ -771,7 +811,8 @@ body {
   </nav>
 
   <main class="stage">
-    <section class="video-column">
+    <section class="ep-panel ep-grid" id="panelEp01" data-ep="ep01" role="tabpanel" aria-labelledby="tabEp01" hidden>
+      <section class="video-column">
       <div class="video-card">
         <div class="video-frame" id="storyFrame">
           <video controls playsinline preload="metadata" poster="ep01-poster.jpg" aria-label="EP.01 No Suit in Space papercraft Reel">
@@ -882,7 +923,7 @@ body {
       <div class="quiz-wrap">
         <div class="quiz-head">
           <h3 data-i18n="quizTitle">Quick True / False Check</h3>
-          <span class="quiz-score" id="quizScore">0 / 3</span>
+          <span class="quiz-score">0 / 3</span>
         </div>
 
         <div class="quiz-item" data-q="q1" data-ans="false">
@@ -920,12 +961,174 @@ body {
         <a href="https://aerospaceweb.org/question/atmosphere/q0291.shtml" target="_blank" rel="noopener">Aerospaceweb</a>
       </footer>
     </section>
+    </section>
+
+    <!-- ================= EP.02 · What if you shrink to ant size? ================= -->
+    <section class="ep-panel ep-grid" id="panelEp02" data-ep="ep02" role="tabpanel" aria-labelledby="tabEp02">
+      <section class="video-column">
+        <div class="video-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="ep02-poster.jpg" aria-label="EP.02 What if you shrink to ant size papercraft Reel">
+              <source src="ep02-ant.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+          </div>
+          <div class="video-meta">
+            <div>
+              <p class="meta-title" data-i18n="ep2VideoMetaTitle">EP.02 · 34s Reel</p>
+              <p class="meta-sub">@0mpa_l00mpa</p>
+            </div>
+            <a class="ig-link" href="https://www.instagram.com/0mpa_l00mpa/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="paper-sheet">
+        <h2 class="ep-headline" data-i18n="ep2Headline">What if you shrink to ant size?</h2>
+        <p class="ep-lead" data-i18n="ep2Lead">Shrink down to ant size and gravity suddenly feels gentle—while one drop of water turns into a sticky trap. Change your size, and the forces that rule your world change with it.</p>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-val">6.4 km/h</div>
+            <div class="stat-lbl" data-i18n="e2stat1Lbl">Ant terminal velocity</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">72.8 mN/m</div>
+            <div class="stat-lbl" data-i18n="e2stat2Lbl">Water surface tension (20 °C)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">10² vs 10³</div>
+            <div class="stat-lbl" data-i18n="e2stat3Lbl">Shrink 10×: area ÷100, mass ÷1,000</div>
+          </div>
+        </div>
+
+        <div class="notes-list">
+          <article class="note-card open">
+            <button type="button" class="note-trigger" aria-expanded="true">
+              <span class="note-left">
+                <span class="note-badge">1</span>
+                <span class="note-q" data-i18n="e2n1q">Why doesn't falling off the shelf hurt?</span>
+              </span>
+              <svg class="note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="note-body">
+              <span class="note-verdict verdict-fact" data-i18n="e2n1v">SCIENCE FACT · SQUARE-CUBE LAW</span>
+              <p class="note-p" data-i18n="e2n1p">Make something 10 times longer, taller and wider and its mass grows 1,000× (10³), while the surface area air pushes against grows only 100× (10²). Tiny bodies have far more surface area for their weight, so air drag stops them at a much lower speed. An ant's terminal velocity is only about 6.4 km/h (4 mph)—a brisk walk—compared with roughly 200 km/h for a falling person. Hitting the ground at walking speed is like stepping off a curb.</p>
+              <div class="note-photo">
+                <img src="ep02-fall.jpg" alt="Papercraft scientist standing at the edge of a tall book stack">
+                <div class="note-photo-cap" data-i18n="e2n1cap">Scene from EP.02 — stepping off a high shelf, then landing in a puff of paper dust, unhurt.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="note-card">
+            <button type="button" class="note-trigger" aria-expanded="false">
+              <span class="note-left">
+                <span class="note-badge">2</span>
+                <span class="note-q" data-i18n="e2n2q">Why does one water drop feel like glue?</span>
+              </span>
+              <svg class="note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="note-body">
+              <span class="note-verdict verdict-fact" data-i18n="e2n2v">SCIENCE FACT · SURFACE TENSION</span>
+              <p class="note-p" data-i18n="e2n2p">Water molecules pull on each other through hydrogen bonds, giving water a high surface tension of about 72.8 mN/m at 20 °C. That surface behaves like a thin elastic skin. For a human it is easy to ignore—but for a millimeter-sized body, surface tension becomes a force as powerful as gravity is to us. Haldane wrote that an insect that once gets caught by the surface tension of water is likely to stay trapped until it drowns. In the episode, a single dropped water droplet turns into a glassy, crystal-like wall.</p>
+              <div class="note-photo">
+                <img src="ep02-water.jpg" alt="Papercraft scientist pushing against a giant paper water droplet">
+                <div class="note-photo-cap" data-i18n="e2n2cap">Scene from EP.02 — at ant size, a single droplet is a sticky, almost solid obstacle.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="note-card">
+            <button type="button" class="note-trigger" aria-expanded="false">
+              <span class="note-left">
+                <span class="note-badge">3</span>
+                <span class="note-q" data-i18n="e2n3q">Could you be super-strong like an ant?</span>
+              </span>
+              <svg class="note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="note-body">
+              <span class="note-verdict verdict-fact" data-i18n="e2n3v">SCIENCE FACT · STRENGTH-TO-WEIGHT</span>
+              <p class="note-p" data-i18n="e2n3p">A muscle's strength depends on its cross-section (area, L²), but your weight depends on your volume (L³). Shrink 10 times and you would be 1/100 as strong—yet only 1/1,000 as heavy. Your strength per kilogram of body weight would jump about 10×. That is why real ants can haul loads many times their own weight, and why a giant ant in a sci-fi movie would collapse under itself.</p>
+              <div class="note-photo">
+                <img src="ep02-extra.jpg" alt="Papercraft scientist meeting a friendly papercraft ant">
+                <div class="note-photo-cap" data-i18n="e2n3cap">Scene from EP.02 — meeting a new tiny friend that is far stronger for its size.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="note-card">
+            <button type="button" class="note-trigger" aria-expanded="false">
+              <span class="note-left">
+                <span class="note-badge">4</span>
+                <span class="note-q" data-i18n="e2n4q">Would you have to eat all day?</span>
+              </span>
+              <svg class="note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="note-body">
+              <span class="note-verdict verdict-warn" data-i18n="e2n4v">TRADE-OFF · HEAT LOSS</span>
+              <p class="note-p" data-i18n="e2n4p">If you were still warm-blooded, staying at 37 °C would be a problem. Heat escapes through your skin (area, L²) while your body makes heat in proportion to its volume (L³), so a tiny warm-blooded creature loses heat very fast. Haldane calculated that 5,000 mice weigh as much as one person, yet together they have about 17 times the surface area—and need about 17 times the food and oxygen. A mouse must eat roughly a quarter of its own weight every day. Lucky for ants: they are cold-blooded, so they don't burn fuel just to stay warm.</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="nasa-box">
+          <h3 data-i18n="haldaneTitle">Real-Life Science · J.B.S. Haldane, 1926</h3>
+          <p data-i18n="haldaneBody">In his classic 1926 essay “On Being the Right Size,” the geneticist J.B.S. Haldane summed up the square-cube law: “You can drop a mouse down a thousand-yard mine shaft; and, on arriving at the bottom, it gets a slight shock and walks away… A rat is killed, a man is broken, a horse splashes.” He also pointed out the flip side: for an insect, surface tension is as dangerous as gravity is to a mammal—a wet insect may never escape the water.</p>
+        </aside>
+
+        <div class="quiz-wrap">
+          <div class="quiz-head">
+            <h3 data-i18n="quizTitle">Quick True / False Check</h3>
+            <span class="quiz-score">0 / 3</span>
+          </div>
+
+          <div class="quiz-item" data-q="q1" data-ans="true">
+            <p class="quiz-q" data-i18n="e2q1">1. An ant falling from a tall building is slowed by air to about 6.4 km/h—a walking pace.</p>
+            <div class="quiz-btns">
+              <button type="button" class="quiz-btn" data-val="true" data-i18n="btnTrue">True</button>
+              <button type="button" class="quiz-btn" data-val="false" data-i18n="btnFalse">False</button>
+            </div>
+            <p class="quiz-feedback" data-i18n="e2q1fb">True! Its surface area is huge compared to its weight, so air drag sets a very low terminal velocity.</p>
+          </div>
+
+          <div class="quiz-item" data-q="q2" data-ans="false">
+            <p class="quiz-q" data-i18n="e2q2">2. At ant size, a single water droplet is easy to push out of.</p>
+            <div class="quiz-btns">
+              <button type="button" class="quiz-btn" data-val="true" data-i18n="btnTrue">True</button>
+              <button type="button" class="quiz-btn" data-val="false" data-i18n="btnFalse">False</button>
+            </div>
+            <p class="quiz-feedback" data-i18n="e2q2fb">False! Water's surface tension (≈72.8 mN/m at 20 °C) acts like an elastic skin that traps a tiny body—Haldane compared it to an insect drowning in a drop.</p>
+          </div>
+
+          <div class="quiz-item" data-q="q3" data-ans="false">
+            <p class="quiz-q" data-i18n="e2q3">3. If you shrink to one-tenth of your height, your weight becomes one-hundredth.</p>
+            <div class="quiz-btns">
+              <button type="button" class="quiz-btn" data-val="true" data-i18n="btnTrue">True</button>
+              <button type="button" class="quiz-btn" data-val="false" data-i18n="btnFalse">False</button>
+            </div>
+            <p class="quiz-feedback" data-i18n="e2q3fb">False! Length ÷10 makes surface area ÷100 (10²) but mass ÷1,000 (10³)—which is why tiny animals are so strong for their weight.</p>
+          </div>
+        </div>
+
+        <footer class="sources">
+          <strong data-i18n="srcLabel">Sources</strong> ·
+          <a href="https://www.cs.utexas.edu/~witchel/380L/papers/right-size.html" target="_blank" rel="noopener">J.B.S. Haldane, “On Being the Right Size” (1926)</a> ·
+          <a href="https://van.physics.illinois.edu/ask/listing/22561" target="_blank" rel="noopener">U. Illinois Physics Van</a> ·
+          <a href="https://www.theverge.com/tldr/2016/6/15/11936802/ant-dropped-from-empire-state-building-science-experiment-mystery-solved" target="_blank" rel="noopener">The Verge (2016)</a> ·
+          <a href="https://en.wikipedia.org/wiki/Surface_tension" target="_blank" rel="noopener">Surface tension (Wikipedia)</a> ·
+          <a href="https://openstax.org/books/biology-ap-courses/pages/24-1-animal-form-and-function" target="_blank" rel="noopener">OpenStax Biology · Animal Form &amp; Function</a>
+        </footer>
+      </section>
+    </section>
   </main>
 
   <div class="footer-cta">
     <p data-i18n="ctaText">New papercraft "What If?" experiments drop every Tue &amp; Fri on Instagram.</p>
     <a class="add-btn" href="https://www.instagram.com/0mpa_l00mpa/" target="_blank" rel="noopener" data-i18n="ctaBtn">Follow @0mpa_l00mpa</a>
   </div>
+
+  <p class="copyright">© 2027 Ompa Lab (@0mpa_l00mpa). All rights reserved.</p>
 </div>
 
 <script>
@@ -940,7 +1143,37 @@ const COPY = {
     tagline: 'Tiny papercraft "What If?" science',
     shelfLabel: 'EXPERIMENTS · EPISODE ARCHIVE',
     ep1Short: 'No Suit in Space?',
+    ep2Short: 'Shrink to Ant Size?',
     comingSoon: 'Coming Soon',
+    ep2VideoMetaTitle: 'EP.02 · 34s Reel',
+    ep2Headline: 'What if you shrink to ant size?',
+    ep2Lead: 'Shrink down to ant size and gravity suddenly feels gentle—while one drop of water turns into a sticky trap. Change your size, and the forces that rule your world change with it.',
+    e2stat1Lbl: 'Ant terminal velocity',
+    e2stat2Lbl: 'Water surface tension (20 °C)',
+    e2stat3Lbl: 'Shrink 10×: area ÷100, mass ÷1,000',
+    e2n1q: "Why doesn't falling off the shelf hurt?",
+    e2n1v: 'SCIENCE FACT · SQUARE-CUBE LAW',
+    e2n1p: "Make something 10 times longer, taller and wider and its mass grows 1,000× (10³), while the surface area air pushes against grows only 100× (10²). Tiny bodies have far more surface area for their weight, so air drag stops them at a much lower speed. An ant's terminal velocity is only about 6.4 km/h (4 mph)—a brisk walk—compared with roughly 200 km/h for a falling person. Hitting the ground at walking speed is like stepping off a curb.",
+    e2n1cap: 'Scene from EP.02 — stepping off a high shelf, then landing in a puff of paper dust, unhurt.',
+    e2n2q: 'Why does one water drop feel like glue?',
+    e2n2v: 'SCIENCE FACT · SURFACE TENSION',
+    e2n2p: 'Water molecules pull on each other through hydrogen bonds, giving water a high surface tension of about 72.8 mN/m at 20 °C. That surface behaves like a thin elastic skin. For a human it is easy to ignore—but for a millimeter-sized body, surface tension becomes a force as powerful as gravity is to us. Haldane wrote that an insect that once gets caught by the surface tension of water is likely to stay trapped until it drowns. In the episode, a single dropped water droplet turns into a glassy, crystal-like wall.',
+    e2n2cap: 'Scene from EP.02 — at ant size, a single droplet is a sticky, almost solid obstacle.',
+    e2n3q: 'Could you be super-strong like an ant?',
+    e2n3v: 'SCIENCE FACT · STRENGTH-TO-WEIGHT',
+    e2n3p: "A muscle's strength depends on its cross-section (area, L²), but your weight depends on your volume (L³). Shrink 10 times and you would be 1/100 as strong—yet only 1/1,000 as heavy. Your strength per kilogram of body weight would jump about 10×. That is why real ants can haul loads many times their own weight, and why a giant ant in a sci-fi movie would collapse under itself.",
+    e2n3cap: 'Scene from EP.02 — meeting a new tiny friend that is far stronger for its size.',
+    e2n4q: 'Would you have to eat all day?',
+    e2n4v: 'TRADE-OFF · HEAT LOSS',
+    e2n4p: "If you were still warm-blooded, staying at 37 °C would be a problem. Heat escapes through your skin (area, L²) while your body makes heat in proportion to its volume (L³), so a tiny warm-blooded creature loses heat very fast. Haldane calculated that 5,000 mice weigh as much as one person, yet together they have about 17 times the surface area—and need about 17 times the food and oxygen. A mouse must eat roughly a quarter of its own weight every day. Lucky for ants: they are cold-blooded, so they don't burn fuel just to stay warm.",
+    haldaneTitle: 'Real-Life Science · J.B.S. Haldane, 1926',
+    haldaneBody: 'In his classic 1926 essay “On Being the Right Size,” the geneticist J.B.S. Haldane summed up the square-cube law: “You can drop a mouse down a thousand-yard mine shaft; and, on arriving at the bottom, it gets a slight shock and walks away… A rat is killed, a man is broken, a horse splashes.” He also pointed out the flip side: for an insect, surface tension is as dangerous as gravity is to a mammal—a wet insect may never escape the water.',
+    e2q1: '1. An ant falling from a tall building is slowed by air to about 6.4 km/h—a walking pace.',
+    e2q1fb: 'True! Its surface area is huge compared to its weight, so air drag sets a very low terminal velocity.',
+    e2q2: '2. At ant size, a single water droplet is easy to push out of.',
+    e2q2fb: "False! Water's surface tension (≈72.8 mN/m at 20 °C) acts like an elastic skin that traps a tiny body—Haldane compared it to an insect drowning in a drop.",
+    e2q3: '3. If you shrink to one-tenth of your height, your weight becomes one-hundredth.',
+    e2q3fb: 'False! Length ÷10 makes surface area ÷100 (10²) but mass ÷1,000 (10³)—which is why tiny animals are so strong for their weight.',
     videoTitle: 'EP.01 · 30s Reel',
     ep1Headline: 'What if you stepped into space with no suit?',
     ep1Lead: 'Sci-fi movies love instant explosions and frozen statues. Real physics is actually much gentler—for the first few seconds.',
@@ -986,7 +1219,37 @@ const COPY = {
     tagline: '종이로 접어 보는 ‘만약에’ 과학 실험실',
     shelfLabel: '실험실 · 에피소드 아카이브',
     ep1Short: '우주에 맨몸으로 가면?',
+    ep2Short: '개미만큼 작아지면?',
     comingSoon: '다음 화 준비 중',
+    ep2VideoMetaTitle: 'EP.02 · 34초 릴스',
+    ep2Headline: '만약 개미만큼 작아진다면 어떻게 될까?',
+    ep2Lead: '개미만큼 작아지면 중력은 갑자기 얌전해지고, 대신 물 한 방울이 끈적한 덫이 돼요. 몸집이 달라지면 세상을 지배하는 힘도 통째로 바뀝니다.',
+    e2stat1Lbl: '개미 낙하 종단속도',
+    e2stat2Lbl: '물의 표면장력 (20℃)',
+    e2stat3Lbl: '10배 축소: 면적 ÷100, 무게 ÷1,000',
+    e2n1q: '선반에서 떨어져도 왜 안 다칠까?',
+    e2n1v: '과학 팩트 · 제곱-세제곱 법칙',
+    e2n1p: '어떤 물체를 가로·세로·높이 모두 10배로 키우면 무게는 1,000배(10³)로 늘지만, 공기가 부딪히는 겉면적은 100배(10²)로만 커져요. 몸집이 작을수록 무게에 비해 겉면적이 커서 공기 저항이 훨씬 느린 속도에서 낙하를 멈춰 줍니다. 개미의 종단속도는 약 6.4 km/h(시속 4마일)로 빠르게 걷는 정도이고, 떨어지는 사람(약 200 km/h)과는 비교도 안 되죠. 걸음 속도로 바닥에 닿는 건 연석에서 한 걸음 내려서는 것과 비슷해요.',
+    e2n1cap: '2화 장면 — 높은 선반에서 떨어져도 종이 먼지만 풀푹 일으키고 무사히 착지해요.',
+    e2n2q: '물 한 방울이 왜 본드처럼 느껴질까?',
+    e2n2v: '과학 팩트 · 표면장력',
+    e2n2p: '물 분자들은 수소 결합으로 서로 강하게 잡아당기기 때문에, 20℃에서 물의 표면장력은 약 72.8 mN/m로 꽤 높은 편이에요. 물 표면은 얇은 탄성 막처럼 작동하죠. 사람은 전혀 신경 쓰지 않지만, 몸집이 밀리미터 단위로 작아지면 표면장력은 사람에게 중력만큼이나 강력한 힘이 됩니다. Haldane은 물에 한 번 표면장력에 붙잡힌 곤충은 빠져나오지 못하고 익사할 수 있다고 썼어요. 영상에서도 떨어진 물 한 방울이 유리 크리스털 같은 단단한 벽이 되어 버립니다.',
+    e2n2cap: '2화 장면 — 개미만큼 작아지면 물 한 방울도 끈적한 장벽처럼 느껴져요.',
+    e2n3q: '개미처럼 엄청난 힘을 낼 수 있을까?',
+    e2n3v: '과학 팩트 · 무게 대비 근력',
+    e2n3p: '근육의 힘은 단면적(면적, L²)에 비례하지만, 몸무게는 부피(L³)에 비례해요. 10배 작아지면 힘은 1/100로 줄어들지만 무게는 1/1,000로 줄어들죠. 그래서 몸무게 1kg당 힘은 약 10배로 세져요. 실제 개미가 자기 몸무게의 여러 배를 나를 수 있는 이유이자, SF 영화 속 거대 개미가 자기 무게를 못 이기고 주저앉는 이유이기도 합니다.',
+    e2n3cap: '2화 장면 — 몸집에 비해 훨씬 힘센 작은 친구를 만났어요.',
+    e2n4q: '하루 종일 뭘 먹어야 할까?',
+    e2n4v: '부작용 · 열 손실',
+    e2n4p: '만약 변온동물이 아니라 체온 37℃를 유지하는 온혈동물이었다면 큰일이었을 거예요. 열은 피부 표면적(L²)을 통해 빠져나가는데 몸이 만드는 열은 부피(L³)에 비례해서, 작은 온혈동물은 열을 아주 빨리 잃어요. Haldane은 생쥐 5,000마리의 무게가 사람 한 명과 비슷하지만, 표면적과 먹이·산소 소비량은 사람의 약 17배라고 계산했어요. 생쥐는 하루에 자기 몸무게의 약 1/4을 먹어야 한답니다. 다행히 개미는 변온동물이라 몸을 따뜻하게 유지하려고 먹이를 태우지 않아도 돼요.',
+    haldaneTitle: '실제 과학 · J.B.S. Haldane, 1926년',
+    haldaneBody: '1926년 유전학자 J.B.S. Haldane은 에세이 《On Being the Right Size》에서 제곱-세제곱 법칙을 이렇게 요약했어요. “생쥐를 1000야드(약 900 m) 깊이의 광산 수갱에 떨어뜨려도, 바닥에 닿을 때 살짝 충격을 받고는 걸어가 버린다… 시궁쥐는 죽고, 사람은 부러지며, 말은 흩뿌려진다.” 동시에 반대쪽 얼굴도 짚었죠. 곤충에게는 중력보다 표면장력이 더 무서운 힘이라서, 물에 한 번 젖은 곤충은 빠져나오지 못하고 익사할 수 있다고요.',
+    e2q1: '1. 높은 건물에서 떨어지는 개미는 공기 저항 덕분에 시속 약 6.4 km/h, 걸음 속도로 떨어진다.',
+    e2q1fb: 'O! 몸무게에 비해 겉면적이 아주 커서 공기 저항이 낙하 속도를 매우 느리게 묶어 둬요.',
+    e2q2: '2. 개미만큼 작아지면 물 한 방울쯤은 쉽게 빠져나올 수 있다.',
+    e2q2fb: 'X! 물의 표면장력(20℃에서 약 72.8 mN/m)이 탄성막처럼 작용해 작은 몸을 가둬요. Haldane은 물 한 방울에 갇힌 곤충의 익사에 비유했답니다.',
+    e2q3: '3. 키가 1/10로 줄면 몸무게도 1/100로 줄어든다.',
+    e2q3fb: 'X! 길이가 1/10이 되면 겉면적은 1/100(10²), 무게는 1/1,000(10³)이 돼요. 작은 동물이 몸무게에 비해 힘이 센 이유죠.',
     videoTitle: 'EP.01 · 30초 릴스',
     ep1Headline: '만약 우주에 맨몸으로 나가면 어떻게 될까?',
     ep1Lead: '영화에선 바로 몸이 터지거나 얼어붙곤 하죠. 실제 과학은 처음 몇 초 동안은 생각보다 훨씬 조용해요.',
@@ -1024,28 +1287,42 @@ const COPY = {
   }
 };
 
-let currentLang = sessionStorage.getItem('ompa_lang') === 'ko' ? 'ko' : 'en';
+let currentLang = 'en';
+try { currentLang = sessionStorage.getItem('ompa_lang') === 'ko' ? 'ko' : 'en'; } catch (e) {}
+let currentEp = 'ep02';
+
+// Small storage helper so quizzes still respond if storage is blocked.
+const memStore = {};
+const store = {
+  get(k) {
+    try { return localStorage.getItem(k); } catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; }
+  },
+  set(k, v) {
+    memStore[k] = v;
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+};
 
 function applyLang(lang) {
   currentLang = lang;
-  sessionStorage.setItem('ompa_lang', lang);
+  try { sessionStorage.setItem('ompa_lang', lang); } catch (e) {}
   document.documentElement.lang = lang;
   document.getElementById('btnEn').classList.toggle('active', lang === 'en');
   document.getElementById('btnKo').classList.toggle('active', lang === 'ko');
   const dict = COPY[lang];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.textContent = dict[key];
+    if (dict[key] !== undefined) el.textContent = dict[key];
   });
-  if (typeof showSlide === 'function' && typeof slideIdx === 'number' && slideCap) {
-    slideCap.textContent = dict.slides[slideIdx];
-  }
+  document.title = lang === 'ko'
+    ? '옴파 랩 — 종이공예 "만약에?" 과학 실험실'
+    : 'Ompa Lab — Tiny Papercraft "What If?" Science';
 }
 
 document.getElementById('btnEn').addEventListener('click', () => applyLang('en'));
 document.getElementById('btnKo').addEventListener('click', () => applyLang('ko'));
 
-// Accordion behavior
+// Accordion behavior (works in every episode panel)
 document.querySelectorAll('.note-card .note-trigger').forEach(btn => {
   btn.addEventListener('click', () => {
     const card = btn.closest('.note-card');
@@ -1054,42 +1331,96 @@ document.querySelectorAll('.note-card .note-trigger').forEach(btn => {
   });
 });
 
-// Quiz state (one localStorage key per question)
-function updateQuizScore() {
-  let correct = 0;
-  document.querySelectorAll('.quiz-item').forEach(item => {
-    const q = item.getAttribute('data-q');
-    const ans = item.getAttribute('data-ans');
-    const saved = localStorage.getItem('ompa_ep01_' + q);
-    const fb = item.querySelector('.quiz-feedback');
-    item.querySelectorAll('.quiz-btn').forEach(b => {
-      b.classList.remove('right', 'wrong');
-      if (saved === b.getAttribute('data-val')) {
-        b.classList.add(saved === ans ? 'right' : 'wrong');
+// Quiz state — each episode keeps its own localStorage keys: ompa_ep01_* / ompa_ep02_*
+document.querySelectorAll('.ep-panel').forEach(panel => {
+  const ep = panel.getAttribute('data-ep');
+  const prefix = 'ompa_' + ep + '_';
+  const scoreEl = panel.querySelector('.quiz-score');
+
+  function updateQuizScore() {
+    let correct = 0;
+    panel.querySelectorAll('.quiz-item').forEach(item => {
+      const q = item.getAttribute('data-q');
+      const ans = item.getAttribute('data-ans');
+      const saved = store.get(prefix + q);
+      const fb = item.querySelector('.quiz-feedback');
+      item.querySelectorAll('.quiz-btn').forEach(b => {
+        b.classList.remove('right', 'wrong');
+        if (saved === b.getAttribute('data-val')) {
+          b.classList.add(saved === ans ? 'right' : 'wrong');
+        }
+      });
+      if (saved) {
+        fb.classList.add('show');
+        if (saved === ans) correct += 1;
+      } else {
+        fb.classList.remove('show');
       }
     });
-    if (saved) {
-      fb.classList.add('show');
-      if (saved === ans) correct += 1;
-    } else {
-      fb.classList.remove('show');
-    }
+    if (scoreEl) scoreEl.textContent = correct + ' / 3';
+  }
+
+  panel.querySelectorAll('.quiz-item .quiz-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.quiz-item');
+      const q = item.getAttribute('data-q');
+      const val = btn.getAttribute('data-val');
+      store.set(prefix + q, val);
+      updateQuizScore();
+    });
   });
-  document.getElementById('quizScore').textContent = correct + ' / 3';
+
+  updateQuizScore();
+});
+
+// Episode tabs (EP.02 is the default newest episode; EP.01 is one tap away)
+function episodeFromHash() {
+  const h = (location.hash || '').toLowerCase();
+  if (h === '#ep01' || h === '#ep-01' || h === '#ep1') return 'ep01';
+  return 'ep02';
 }
 
-document.querySelectorAll('.quiz-item .quiz-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const item = btn.closest('.quiz-item');
-    const q = item.getAttribute('data-q');
-    const val = btn.getAttribute('data-val');
-    localStorage.setItem('ompa_ep01_' + q, val);
-    updateQuizScore();
+function showEpisode(ep, updateHash) {
+  const target = ep === 'ep01' ? 'ep01' : 'ep02';
+  currentEp = target;
+  document.querySelectorAll('.ep-panel').forEach(panel => {
+    const on = panel.getAttribute('data-ep') === target;
+    panel.hidden = !on;
+    if (!on) {
+      const v = panel.querySelector('video');
+      if (v && !v.paused) v.pause();
+    }
+  });
+  document.querySelectorAll('.ep-pill[data-target]').forEach(pill => {
+    const on = pill.getAttribute('data-target') === target;
+    pill.classList.toggle('active', on);
+    pill.setAttribute('aria-selected', on ? 'true' : 'false');
+    pill.tabIndex = on ? 0 : -1;
+  });
+  if (updateHash) {
+    try {
+      const base = location.pathname + location.search;
+      history.replaceState(null, '', target === 'ep01' ? base + '#ep01' : base);
+    } catch (e) {}
+  }
+}
+
+document.querySelectorAll('.ep-pill[data-target]').forEach(pill => {
+  pill.addEventListener('click', () => showEpisode(pill.getAttribute('data-target'), true));
+});
+window.addEventListener('hashchange', () => showEpisode(episodeFromHash(), false));
+
+// Only one episode should ever be heard playing at a time.
+document.querySelectorAll('.ep-panel video').forEach(v => {
+  v.addEventListener('play', () => {
+    document.querySelectorAll('.ep-panel video').forEach(other => {
+      if (other !== v && !other.paused) other.pause();
+    });
   });
 });
 
 applyLang(currentLang);
-updateQuizScore();
+showEpisode(episodeFromHash(), false);
 </script>
 </body>
 </html>
