@@ -6,7 +6,7 @@
 <meta name="google-site-verification" content="8LppLOTnM2GgtyMRyeBA_5Tgg2Ivr1bT1In1qGkZKkg" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ompa Lab — Tiny Papercraft "What If?" Science</title>
-<meta name="description" content="Cute papercraft stop-motion science archive explaining the real physics behind @0mpa_l00mpa Reels. EP.02: What if you shrink to ant size? EP.01: What if you stepped into space with no suit?">
+<meta name="description" content="Cute papercraft stop-motion science archive explaining the real physics behind @0mpa_l00mpa Reels. EP.02: What if you shrink to ant size? EP.01: What if you stepped into space with no suit? Plus a free Interactive Lab: Scale Lab (square-cube law slider) and the 15s Space Escape mini-game.">
 <meta property="og:title" content="Ompa Lab — What if you shrink to ant size? (EP.02)">
 <meta property="og:description" content="Watch the 34-second papercraft Reel and explore the square-cube law, ant terminal velocity and water surface tension in English & Korean.">
 <meta property="og:image" content="ep02-poster.jpg">
@@ -176,7 +176,7 @@ body {
 
 .shelf {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 22px;
 }
@@ -766,6 +766,145 @@ body {
   .paper-sheet { padding: 18px 16px; }
   .ep-headline { font-size: 23px; }
 }
+
+/* ================= Interactive Lab · original papercraft mini-games ================= */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (min-width: 780px) {
+  .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.ep-pill.lab-pill {
+  border-color: rgba(243, 201, 105, 0.72);
+  background: linear-gradient(160deg, rgba(243, 201, 105, 0.24), rgba(243, 201, 105, 0.06));
+  color: #FFF3D6;
+}
+.ep-pill.lab-pill .ep-num { color: var(--gold); opacity: 1; letter-spacing: 0.4px; }
+.ep-pill.lab-pill.active { background: var(--gold); color: #1A1F2B; border-color: var(--gold); }
+.ep-pill.lab-pill.active .ep-num { color: #7A5310; }
+.ep-pill.lab-pill:hover { background: linear-gradient(160deg, rgba(243, 201, 105, 0.36), rgba(243, 201, 105, 0.14)); }
+.ep-pill.lab-pill.active:hover { background: var(--gold); }
+
+.lab-panel[hidden] { display: none; }
+.lab-hero { margin: 2px 2px 16px; }
+.lab-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+.lab-kicker { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.7px; color: var(--gold); }
+.lab-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 29px; line-height: 1.1; color: #FFFFFF; }
+.lab-sub { margin: 7px 0 0; max-width: 620px; font-size: 13.5px; line-height: 1.55; color: rgba(250, 246, 238, 0.78); word-break: keep-all; }
+.sound-toggle { appearance: none; display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.1); color: #FAF6EE; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; padding: 8px 12px; min-height: 40px; font-family: "Pretendard", sans-serif; font-size: 12.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
+.sound-toggle[aria-pressed="true"] { background: var(--gold); color: #1A1F2B; border-color: var(--gold); }
+.sound-ico { font-size: 14px; line-height: 1; }
+
+.lab-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (min-width: 820px) { .lab-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; } }
+
+.game-card { background: var(--paper); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; position: relative; }
+.game-head { position: relative; overflow: hidden; background: linear-gradient(135deg, #1E3668 0%, #132445 62%, #0D1A34 100%); padding: 15px 18px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.game-head::after { content: ""; position: absolute; right: -30px; top: -36px; width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle, rgba(243, 201, 105, 0.26), transparent 68%); pointer-events: none; }
+.game-kicker { margin: 0 0 3px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px; color: var(--gold); }
+.game-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 24px; line-height: 1.08; color: #FFFFFF; }
+.game-chip { position: relative; z-index: 1; font-family: "Jua", sans-serif; font-size: 14px; color: #16294D; background: var(--gold); border-radius: 10px; padding: 6px 9px; flex-shrink: 0; white-space: nowrap; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28); }
+.game-body { padding: 15px 16px 16px; }
+.game-sub { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: #3D4860; word-break: keep-all; }
+
+.stage-wrap { position: relative; border-radius: 16px; overflow: hidden; background: #0D1B36; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.scale-svg { display: block; width: 100%; height: auto; }
+.stage-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; max-width: calc(100% - 20px); background: rgba(10, 19, 38, 0.8); border: 1px solid rgba(243, 201, 105, 0.55); color: #FFF3D6; font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 999px; backdrop-filter: blur(4px); pointer-events: none; }
+.stage-badge b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 13.5px; color: var(--gold); white-space: nowrap; }
+.stage-note { margin: 8px 2px 14px; font-size: 11.5px; line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+
+.scale-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 40px; margin: 0; background: transparent; cursor: pointer; }
+.scale-range::-webkit-slider-runnable-track { height: 10px; border-radius: 999px; background: linear-gradient(90deg, #3B9E8C 0%, #F3C969 55%, #D95D4E 100%); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25); }
+.scale-range::-moz-range-track { height: 10px; border-radius: 999px; background: linear-gradient(90deg, #3B9E8C 0%, #F3C969 55%, #D95D4E 100%); }
+.scale-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 50%; background: #FFFDF6; border: 4px solid #1B315E; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); }
+.scale-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #FFFDF6; border: 4px solid #1B315E; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); }
+.scale-range:focus-visible { outline: 2px solid #1E4287; outline-offset: 3px; border-radius: 999px; }
+.scale-ticks { display: flex; justify-content: space-between; margin: -4px 2px 10px; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+.preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.preset-chip { appearance: none; border: 1.5px solid rgba(27, 36, 54, 0.18); background: #FFFFFF; color: var(--ink); font-family: "Pretendard", sans-serif; font-size: 13px; font-weight: 800; padding: 0 12px; min-height: 38px; border-radius: 999px; cursor: pointer; transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease; }
+.preset-chip:active { transform: scale(0.95); }
+.preset-chip.active { background: #1B315E; color: #FFF3D6; border-color: #1B315E; }
+
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.readout { background: var(--paper-alt); border-radius: 14px; padding: 10px 11px 11px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.readout.wide { grid-column: 1 / -1; background: #FBF3DC; }
+.readout-tag { align-self: flex-start; font-size: 8.5px; font-weight: 800; letter-spacing: 0.5px; padding: 2px 6px; border-radius: 999px; margin-bottom: 4px; }
+.readout-tag.exact { background: #DEF3EC; color: #176652; }
+.readout-tag.ref { background: #FDF1D2; color: #7C5808; }
+.readout-lbl { font-size: 11.5px; font-weight: 800; color: var(--ink-soft); line-height: 1.25; word-break: keep-all; }
+.readout-val { font-family: "Jua", "Pretendard", sans-serif; font-size: 22px; font-weight: 400; color: #16294D; line-height: 1.15; word-break: keep-all; }
+.readout.wide .readout-val { font-size: 19px; }
+.readout-sub { font-size: 11px; color: var(--ink-soft); line-height: 1.35; word-break: keep-all; }
+.readout.wide .readout-sub { font-size: 11.5px; color: #5A4E2E; }
+
+.scale-insight { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; border-left: 4px solid var(--mint); background: #EEF2FA; color: #2A3448; font-size: 13px; line-height: 1.55; word-break: keep-all; }
+
+.game-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.btn-primary { appearance: none; border: 0; background: #1B315E; color: #FFF7E8; font-family: "Pretendard", sans-serif; font-weight: 800; font-size: 13.5px; padding: 0 16px; min-height: 44px; border-radius: 12px; cursor: pointer; box-shadow: 0 3px 0 #0E1B36; transition: transform 0.1s ease, background 0.15s ease; }
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #0E1B36; }
+.btn-primary.big { width: 100%; min-height: 50px; font-size: 15px; background: var(--gold); color: #1A1F2B; box-shadow: 0 3px 0 #A97C26; }
+.btn-primary.big:active { box-shadow: 0 1px 0 #A97C26; }
+.btn-ghost { appearance: none; border: 1.5px solid rgba(27, 36, 54, 0.25); background: transparent; color: var(--ink); font-family: "Pretendard", sans-serif; font-weight: 800; font-size: 13.5px; padding: 0 16px; min-height: 44px; border-radius: 12px; cursor: pointer; }
+.btn-primary.copied, .btn-ghost.copied { background: #DEF3EC; color: #135847; border-color: var(--mint); box-shadow: none; }
+.game-sources { font-size: 11.5px; line-height: 1.55; }
+
+.esc-stage { border-radius: 16px; overflow: hidden; background: #0A1326; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); margin-bottom: 12px; }
+.esc-svg { display: block; width: 100%; height: auto; }
+@keyframes escFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+.esc-float { animation: escFloat 3.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .esc-float { animation: none; } }
+.esc-hud { padding: 10px 12px 12px; background: linear-gradient(180deg, rgba(19, 36, 69, 0.92), rgba(10, 19, 38, 0.96)); }
+.esc-timer-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.esc-timer { font-family: "Jua", sans-serif; font-size: 24px; line-height: 1; color: var(--gold); }
+.esc-timer.low { color: #FF8A73; }
+.esc-timer-lbl { font-size: 11px; font-weight: 700; color: rgba(250, 246, 238, 0.75); }
+.esc-bar { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.esc-bar i { display: block; height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #F3C969, #FFD98A); }
+.esc-bar i.low { background: linear-gradient(90deg, #D95D4E, #FF8A73); }
+.esc-timer-note { margin: 6px 0 0; font-size: 10.5px; line-height: 1.35; color: rgba(250, 246, 238, 0.62); }
+
+.esc-intro p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: #3D4860; word-break: keep-all; }
+.esc-step-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.esc-step { font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: #1E4287; }
+.esc-dots { display: inline-flex; gap: 5px; }
+.esc-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: rgba(27, 36, 54, 0.16); }
+.esc-dot.done { background: var(--mint); }
+.esc-dot.now { background: var(--gold); box-shadow: 0 0 0 2px rgba(243, 201, 105, 0.35); }
+.esc-q { margin: 0 0 10px; font-family: "Jua", "Pretendard", sans-serif; font-size: 19px; font-weight: 400; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+.esc-options { display: flex; flex-direction: column; gap: 8px; }
+.esc-opt { appearance: none; width: 100%; text-align: left; border: 2px solid rgba(27, 36, 54, 0.16); background: #FFFFFF; color: var(--ink); font-family: "Pretendard", sans-serif; font-size: 14px; font-weight: 700; line-height: 1.4; padding: 12px 13px; min-height: 52px; border-radius: 13px; cursor: pointer; transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease; word-break: keep-all; }
+.esc-opt:active { transform: scale(0.985); }
+.esc-opt.right { background: #DEF3EC; border-color: var(--mint); color: #135847; }
+.esc-opt.wrong { background: #FCE6E2; border-color: var(--coral); color: #8F251A; }
+.esc-opt:disabled { cursor: default; }
+.esc-feedback { display: none; margin: 10px 0 0; padding: 10px 12px; border-radius: 11px; font-size: 13px; line-height: 1.55; word-break: keep-all; color: #2A3448; }
+.esc-feedback.show { display: block; }
+.esc-feedback.ok { background: #DEF3EC; color: #135847; }
+.esc-feedback.bad { background: #FCE6E2; color: #8F251A; }
+
+.esc-result { background: var(--paper-alt); border-radius: 16px; padding: 14px; }
+.esc-res-tag { display: inline-block; margin-bottom: 8px; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; }
+.esc-res-tag.win { background: var(--gold); color: #1A1F2B; }
+.esc-res-tag.lesson { background: #1B315E; color: #FFF3D6; }
+.esc-res-title { margin: 0 0 5px; font-family: "Jua", "Pretendard", sans-serif; font-size: 21px; font-weight: 400; line-height: 1.25; color: #16294D; word-break: keep-all; }
+.esc-res-sub { margin: 0 0 12px; font-size: 13px; line-height: 1.55; color: #3D4860; word-break: keep-all; }
+.esc-review { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.esc-review li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 9px 10px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 11px; font-size: 12.5px; line-height: 1.5; color: #2A3448; word-break: keep-all; }
+.esc-review .rv-ico { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: #FFFFFF; font-size: 11px; font-weight: 900; margin-top: 1px; }
+.esc-review li.rv-right .rv-ico { background: var(--mint); }
+.esc-review li.rv-wrong .rv-ico { background: var(--coral); }
+.esc-review li.rv-skip .rv-ico { background: #8A93A6; }
+.esc-review b { display: block; font-size: 12.5px; color: var(--ink); }
+
+@media (max-width: 480px) {
+  .lab-title { font-size: 25px; }
+  .game-title { font-size: 21px; }
+  .game-body { padding: 14px 13px 14px; }
+  .readout-val { font-size: 20px; }
+  .readout.wide .readout-val { font-size: 17.5px; }
+  .esc-q { font-size: 17.5px; }
+  .esc-res-title { font-size: 19px; }
+}
 </style>
 </head>
 <body>
@@ -809,6 +948,10 @@ body {
       <span class="ep-num">EP.03</span>
       <span class="ep-name" data-i18n="comingSoon">Coming Soon</span>
     </div>
+    <button type="button" class="ep-pill lab-pill" id="tabLab" role="tab" aria-selected="false" aria-controls="panelLab" data-target="lab">
+      <span class="ep-num" aria-hidden="true">🎮 PLAY</span>
+      <span class="ep-name" data-i18n="labShort">Interactive Lab</span>
+    </button>
   </nav>
 
   <main class="stage">
@@ -1123,6 +1266,298 @@ body {
         </footer>
       </section>
     </section>
+    <!-- ================= 🎮 INTERACTIVE LAB · 100% original papercraft mini-games ================= -->
+    <section class="ep-panel lab-panel" id="panelLab" data-ep="lab" role="tabpanel" aria-labelledby="tabLab" hidden>
+      <div class="lab-hero">
+        <div class="lab-hero-top">
+          <p class="lab-kicker" data-i18n="labKicker">INTERACTIVE LAB · PLAY THE PHYSICS</p>
+          <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="false">
+            <span class="sound-ico" id="soundIco" aria-hidden="true">🔇</span><span id="soundLabel">Sound: Off</span>
+          </button>
+        </div>
+        <h2 class="lab-title" data-i18n="labTitle">Playable Science Lab</h2>
+        <p class="lab-sub" data-i18n="labSub">Two hands-on mini-games built on the same verified physics as EP.01 &amp; EP.02 — 100% original papercraft code, no trackers, no outside engines.</p>
+      </div>
+
+      <div class="lab-grid">
+        <!-- ===== GAME 01 · SCALE LAB ===== -->
+        <article class="game-card" id="scaleLab" aria-labelledby="scaleTitle">
+          <header class="game-head">
+            <div>
+              <p class="game-kicker" data-i18n="g1Kicker">GAME 01 · SQUARE-CUBE LAW</p>
+              <h3 class="game-title" id="scaleTitle" data-i18n="g1Title">Scale Lab</h3>
+            </div>
+            <span class="game-chip" aria-hidden="true">L² · L³</span>
+          </header>
+          <div class="game-body">
+            <p class="game-sub" data-i18n="g1Sub">Slide from ant size to giant size — watch height, skin area, mass, strength and heat loss change with the square-cube law.</p>
+
+            <div class="stage-wrap">
+              <svg id="scaleSvg" class="scale-svg" viewBox="0 0 360 240" role="img" aria-labelledby="scaleSvgTitle">
+                <title id="scaleSvgTitle" data-i18n="g1SvgTitle">Scale Lab: a papercraft figure beside a cabin, an apple and a water drop that stay fixed at their real sizes</title>
+                <defs>
+                  <linearGradient id="scaleSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#172C56"/>
+                    <stop offset="1" stop-color="#0A1326"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="360" height="240" fill="url(#scaleSky)"/>
+                <g fill="#FAF6EE" opacity="0.7">
+                  <circle cx="226" cy="18" r="1.2"/><circle cx="252" cy="52" r="0.9"/><circle cx="300" cy="26" r="1.1"/>
+                  <circle cx="338" cy="60" r="0.8"/><circle cx="30" cy="120" r="0.9"/><circle cx="342" cy="120" r="0.9"/>
+                  <circle cx="20" cy="40" r="1"/><circle cx="188" cy="56" r="0.8"/><circle cx="212" cy="30" r="0.7"/>
+                </g>
+                <g fill="#F3C969" opacity="0.85">
+                  <path d="M40 60 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6 Z"/>
+                  <path d="M270 40 l1.3 3 3 1.3 -3 1.3 -1.3 3 -1.3 -3 -3 -1.3 3 -1.3 Z"/>
+                </g>
+                <rect x="0" y="200" width="360" height="40" fill="#081020"/>
+                <line x1="0" y1="200" x2="360" y2="200" stroke="#F3C969" stroke-opacity="0.45" stroke-width="1.2"/>
+
+                <g id="scaleWorld" transform="translate(100 200) scale(0.6778)">
+                  <!-- fixed reference: small cabin (2.6 m wide, 2.6 m tall) -->
+                  <g>
+                    <rect x="286" y="-250" width="26" height="60" fill="#C9B79A" stroke="#1B2436" stroke-width="2.2"/>
+                    <rect x="280" y="-258" width="38" height="10" rx="2" fill="#B39C7A" stroke="#1B2436" stroke-width="2.2"/>
+                    <rect x="85" y="-150" width="260" height="150" fill="#F1EBDD" stroke="#1B2436" stroke-width="2.2"/>
+                    <line x1="86" y1="-30" x2="344" y2="-30" stroke="#DAD0BB" stroke-width="1.3"/>
+                    <line x1="86" y1="-60" x2="344" y2="-60" stroke="#DAD0BB" stroke-width="1.3"/>
+                    <line x1="86" y1="-90" x2="344" y2="-90" stroke="#DAD0BB" stroke-width="1.3"/>
+                    <line x1="86" y1="-120" x2="344" y2="-120" stroke="#DAD0BB" stroke-width="1.3"/>
+                    <rect x="197" y="-78" width="36" height="78" rx="5" fill="#1B315E" stroke="#1B2436" stroke-width="2.2"/>
+                    <circle cx="225" cy="-38" r="3" fill="#F3C969"/>
+                    <circle cx="138" cy="-96" r="19" fill="#F3C969" stroke="#1B2436" stroke-width="2.2"/>
+                    <line x1="138" y1="-115" x2="138" y2="-77" stroke="#1B2436" stroke-width="1.5"/>
+                    <line x1="119" y1="-96" x2="157" y2="-96" stroke="#1B2436" stroke-width="1.5"/>
+                    <rect x="282" y="-122" width="40" height="40" rx="4" fill="#F3C969" stroke="#1B2436" stroke-width="2.2"/>
+                    <line x1="302" y1="-122" x2="302" y2="-82" stroke="#1B2436" stroke-width="1.5"/>
+                    <line x1="282" y1="-102" x2="322" y2="-102" stroke="#1B2436" stroke-width="1.5"/>
+                    <path d="M70 -148 L215 -258 L360 -148 Z" fill="#D95D4E" stroke="#1B2436" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M215 -258 L360 -148 L215 -148 Z" fill="#BF4B3D" opacity="0.6"/>
+                    <path d="M215 -258 L360 -148" fill="none" stroke="#1B2436" stroke-width="2.2"/>
+                  </g>
+                  <!-- fixed reference: apple (≈ 8 cm) -->
+                  <g>
+                    <path d="M16 -8.2 C14.4 -9.6 11.8 -8.8 11.8 -6 C11.8 -3.2 13.8 -0.8 16 0 C18.2 -0.8 20.2 -3.2 20.2 -6 C20.2 -8.8 17.6 -9.6 16 -8.2 Z" fill="#D95D4E" stroke="#1B2436" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M16 -8.4 C16 -9.2 16.3 -9.7 16.8 -10" fill="none" stroke="#1B2436" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M16.8 -9.6 C18 -10.8 19.6 -10.6 20.2 -9.8 C19.4 -8.8 17.8 -8.7 16.8 -9.6 Z" fill="#3B9E8C" stroke="#1B2436" stroke-width="1.8" stroke-linejoin="round"/>
+                    <ellipse cx="14.5" cy="-6.3" rx="0.7" ry="1.4" fill="#FFFFFF" opacity="0.5" transform="rotate(-22 14.5 -6.3)"/>
+                  </g>
+                  <!-- fixed reference: water drop (≈ 4 mm tall) -->
+                  <g>
+                    <path d="M1.13 -0.50 C1.05 -0.36 0.95 -0.28 0.95 -0.18 A0.18 0.18 0 0 0 1.31 -0.18 C1.31 -0.28 1.21 -0.36 1.13 -0.50 Z" fill="#9FD3F5" stroke="#1B2436" stroke-width="2.2" stroke-linejoin="round"/>
+                    <ellipse cx="1.07" cy="-0.17" rx="0.03" ry="0.07" fill="#FFFFFF" opacity="0.75"/>
+                  </g>
+                  <!-- the scaled papercraft figure (100 local units = 1.8 m at 1×; transform set by JS) -->
+                  <g id="scaleFigure" transform="scale(1.8)">
+                    <ellipse cx="0" cy="0.4" rx="16" ry="2.2" fill="#000000" opacity="0.28"/>
+                    <rect x="-8.5" y="-30" width="6.5" height="27" rx="2" fill="#EDE4D0" stroke="#1B2436" stroke-width="2.2"/>
+                    <rect x="2" y="-30" width="6.5" height="27" rx="2" fill="#EDE4D0" stroke="#1B2436" stroke-width="2.2"/>
+                    <rect x="-10.5" y="-4" width="10.5" height="4.5" rx="2.1" fill="#1B315E" stroke="#1B2436" stroke-width="2"/>
+                    <rect x="0" y="-4" width="10.5" height="4.5" rx="2.1" fill="#1B315E" stroke="#1B2436" stroke-width="2"/>
+                    <path d="M-14 -70 L-26 -48 L-19.5 -44 L-9.5 -64 Z" fill="#F3C969" stroke="#1B2436" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M14 -70 L26 -48 L19.5 -44 L9.5 -64 Z" fill="#F3C969" stroke="#1B2436" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M-14 -72 L14 -72 L18 -30 L-18 -30 Z" fill="#F3C969" stroke="#1B2436" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M0.6 -70.6 L13.2 -70.6 L16.9 -31.4 L0.6 -31.4 Z" fill="#E4B04A" opacity="0.85"/>
+                    <line x1="0" y1="-71" x2="0" y2="-30.5" stroke="#1B2436" stroke-width="1.4" opacity="0.55"/>
+                    <rect x="-11.5" y="-58" width="12" height="9.5" rx="2" fill="#FFF7E8" stroke="#1B2436" stroke-width="1.5"/>
+                    <path d="M-5.5 -55.6 l0.9 1.9 2.1 0.3 -1.5 1.5 0.4 2.1 -1.9 -1 -1.9 1 0.4 -2.1 -1.5 -1.5 2.1 -0.3 Z" fill="#D95D4E"/>
+                    <circle cx="-23.8" cy="-43" r="4.2" fill="#FFF7E8" stroke="#1B2436" stroke-width="2.2"/>
+                    <circle cx="23.8" cy="-43" r="4.2" fill="#FFF7E8" stroke="#1B2436" stroke-width="2.2"/>
+                    <path d="M10 -69 L18 -55 L13 -52 L6 -64 Z" fill="#D95D4E" stroke="#1B2436" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="0" cy="-87" r="11.5" fill="#FFF7E8" stroke="#1B2436" stroke-width="2.2"/>
+                    <path d="M-11 -90 Q-8 -99 0 -98.5 Q9 -98 11 -89.5 Q6 -93.5 0 -93 Q-6 -93.2 -11 -90 Z" fill="#2A3B5E" stroke="#1B2436" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="-4.2" cy="-86.5" r="1.5" fill="#1B2436"/>
+                    <circle cx="4.2" cy="-86.5" r="1.5" fill="#1B2436"/>
+                    <circle cx="-7.4" cy="-83.2" r="1.5" fill="#D95D4E" opacity="0.5"/>
+                    <circle cx="7.4" cy="-83.2" r="1.5" fill="#D95D4E" opacity="0.5"/>
+                    <path d="M-2.6 -82 Q0 -79.4 2.6 -82" fill="none" stroke="#1B2436" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M-13 -76.5 Q0 -72.5 13 -76.5 L13 -71 Q0 -67 -13 -71 Z" fill="#D95D4E" stroke="#1B2436" stroke-width="2" stroke-linejoin="round"/>
+                  </g>
+                </g>
+
+                <!-- live scale bar (always accurate to the camera zoom) -->
+                <g id="scaleBarG" font-family="Pretendard, sans-serif" font-weight="700">
+                  <line id="scaleBarLine" x1="284" y1="218" x2="344" y2="218" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round"/>
+                  <line id="scaleBarTickA" x1="284" y1="213.5" x2="284" y2="222.5" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round"/>
+                  <line id="scaleBarTickB" x1="344" y1="213.5" x2="344" y2="222.5" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round"/>
+                  <text id="scaleBarText" x="344" y="234" text-anchor="end" font-size="10.5" fill="#FAF6EE">1 m</text>
+                </g>
+              </svg>
+              <div class="stage-badge" aria-hidden="true"><span id="scaleBadgeName">🧑 Human Scale</span><b id="scaleBadgeMul">1×</b></div>
+            </div>
+            <p class="stage-note" data-i18n="g1CamNote">The camera auto-fits to your size — the cabin, apple and water drop stay fixed at their true sizes.</p>
+
+            <label class="sr-only" for="scaleRange" data-i18n="g1SliderAria">Scale multiplier (0.01× to 10×)</label>
+            <input type="range" id="scaleRange" class="scale-range" min="-2" max="1" step="0.001" value="0">
+            <div class="scale-ticks" aria-hidden="true"><span>0.01×</span><span>0.1×</span><span>1×</span><span>10×</span></div>
+            <div class="preset-row" role="group" aria-label="Scale presets">
+              <button type="button" class="preset-chip" data-preset="0.01" aria-pressed="false">0.01×</button>
+              <button type="button" class="preset-chip" data-preset="0.1" aria-pressed="false">0.1×</button>
+              <button type="button" class="preset-chip active" data-preset="1" aria-pressed="true">1×</button>
+              <button type="button" class="preset-chip" data-preset="5" aria-pressed="false">5×</button>
+              <button type="button" class="preset-chip" data-preset="10" aria-pressed="false">10×</button>
+            </div>
+
+            <div class="readouts">
+              <div class="readout">
+                <span class="readout-tag exact" data-i18n="tagExact">EXACT MODEL RATIO</span>
+                <span class="readout-lbl" data-i18n="rHeight">Height · L</span>
+                <strong class="readout-val" id="rHeightVal">1.8 m</strong>
+                <span class="readout-sub" id="rHeightSub">180 cm × 1</span>
+              </div>
+              <div class="readout">
+                <span class="readout-tag exact" data-i18n="tagExact">EXACT MODEL RATIO</span>
+                <span class="readout-lbl" data-i18n="rArea">Skin surface · L²</span>
+                <strong class="readout-val" id="rAreaVal">×1</strong>
+                <span class="readout-sub" id="rAreaSub">L² = 1²</span>
+              </div>
+              <div class="readout">
+                <span class="readout-tag exact" data-i18n="tagExact">EXACT MODEL RATIO</span>
+                <span class="readout-lbl" data-i18n="rMass">Volume &amp; mass · L³</span>
+                <strong class="readout-val" id="rMassVal">×1</strong>
+                <span class="readout-sub" id="rMassSub">L³ = 1³</span>
+              </div>
+              <div class="readout">
+                <span class="readout-tag exact" data-i18n="tagExact">EXACT MODEL RATIO</span>
+                <span class="readout-lbl" data-i18n="rStrength">Strength per kg · 1/L</span>
+                <strong class="readout-val" id="rStrVal">×1</strong>
+                <span class="readout-sub" id="rStrSub">1 / 1</span>
+              </div>
+              <div class="readout wide">
+                <span class="readout-tag exact" data-i18n="tagExact">EXACT MODEL RATIO</span>
+                <span class="readout-lbl" data-i18n="rHeat">Heat loss per kg · 1/L</span>
+                <strong class="readout-val" id="rHeatVal">×1</strong>
+                <span class="readout-sub" id="rHeatSub">1 / 1</span>
+              </div>
+              <div class="readout wide">
+                <span class="readout-tag ref" data-i18n="tagRef">REFERENCE COMPARISON</span>
+                <span class="readout-lbl" data-i18n="rFall">Fall speed · terminal velocity (qualitative)</span>
+                <strong class="readout-val" id="rFallVal">~200 km/h</strong>
+                <span class="readout-sub" id="rFallNote">Skydiver in a spread-eagle fall — reference comparison.</span>
+              </div>
+            </div>
+
+            <p class="scale-insight" id="scaleInsight">Baseline: a 1.8 m human. A skydiver falling spread-eagle tops out around 200 km/h.</p>
+            <div class="game-actions">
+              <button type="button" class="btn-primary" id="copyScaleBtn">Copy Result</button>
+            </div>
+            <footer class="sources game-sources">
+              <strong data-i18n="srcLabel">Sources</strong> ·
+              <a href="https://www.cs.utexas.edu/~witchel/380L/papers/right-size.html" target="_blank" rel="noopener">J.B.S. Haldane, “On Being the Right Size” (1926)</a> ·
+              <a href="https://openstax.org/books/college-physics-2e/pages/5-2-drag-forces" target="_blank" rel="noopener">OpenStax College Physics 2e §5.2 · Drag Forces &amp; Terminal Velocity</a> ·
+              <a href="https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action" target="_blank" rel="noopener">OpenStax College Physics 2e §11.8 · Surface Tension</a> ·
+              <a href="https://openstax.org/books/biology-ap-courses/pages/24-1-animal-form-and-function" target="_blank" rel="noopener">OpenStax Biology AP §24.1 · Animal Form &amp; Function</a> ·
+              <a href="https://van.physics.illinois.edu/ask/listing/22561" target="_blank" rel="noopener">U. Illinois Physics Van</a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- ===== GAME 02 · 15s SPACE ESCAPE ===== -->
+        <article class="game-card" id="spaceEscape" aria-labelledby="escTitle">
+          <header class="game-head">
+            <div>
+              <p class="game-kicker" data-i18n="g2Kicker">GAME 02 · VACUUM SURVIVAL</p>
+              <h3 class="game-title" id="escTitle" data-i18n="g2Title">15s Space Escape</h3>
+            </div>
+            <span class="game-chip" aria-hidden="true">15 s</span>
+          </header>
+          <div class="game-body">
+            <p class="game-sub" data-i18n="g2Sub">Your suit tether snaps and you are in vacuum. You have about 15 seconds of useful consciousness — make 3 right calls before the timer runs out.</p>
+
+            <div class="esc-stage">
+              <svg class="esc-svg" viewBox="0 0 360 110" aria-hidden="true">
+                <defs>
+                  <linearGradient id="escSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#132647"/>
+                    <stop offset="1" stop-color="#070F1F"/>
+                  </linearGradient>
+                  <radialGradient id="escEarth" cx="0.32" cy="0.28" r="0.85">
+                    <stop offset="0" stop-color="#4FB8A4"/>
+                    <stop offset="1" stop-color="#1B4F6E"/>
+                  </radialGradient>
+                </defs>
+                <rect x="0" y="0" width="360" height="110" fill="url(#escSky)"/>
+                <g fill="#FAF6EE" opacity="0.72">
+                  <circle cx="20" cy="18" r="1"/><circle cx="54" cy="44" r="0.8"/><circle cx="98" cy="14" r="1.1"/>
+                  <circle cx="140" cy="32" r="0.8"/><circle cx="178" cy="12" r="0.9"/><circle cx="214" cy="46" r="0.7"/>
+                  <circle cx="250" cy="16" r="1"/><circle cx="300" cy="28" r="0.9"/><circle cx="332" cy="12" r="0.8"/>
+                  <circle cx="122" cy="88" r="0.7"/><circle cx="30" cy="76" r="0.8"/><circle cx="268" cy="60" r="0.7"/>
+                </g>
+                <g fill="#F3C969" opacity="0.9">
+                  <path d="M316 42 l1.5 3.4 3.4 1.5 -3.4 1.5 -1.5 3.4 -1.5 -3.4 -3.4 -1.5 3.4 -1.5 Z"/>
+                  <path d="M62 22 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 Z"/>
+                </g>
+                <circle cx="330" cy="152" r="88" fill="url(#escEarth)"/>
+                <path d="M270 92 Q308 78 360 90" fill="none" stroke="#FAF6EE" stroke-width="2" opacity="0.55"/>
+                <path d="M258 112 Q306 96 360 108" fill="none" stroke="#9FD3F5" stroke-width="2.4" opacity="0.5"/>
+                <path d="M0 86 C30 72 58 94 88 80" fill="none" stroke="#F3C969" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity="0.85"/>
+                <circle cx="88" cy="80" r="3" fill="#F3C969"/>
+                <g transform="translate(150 48) rotate(-14)">
+                  <g class="esc-float">
+                    <rect x="-21" y="-20" width="12" height="30" rx="5" fill="#E4B04A" stroke="#1B2436" stroke-width="2"/>
+                    <rect x="-24" y="-15" width="9" height="22" rx="4.5" fill="#FFF7E8" stroke="#1B2436" stroke-width="2" transform="rotate(32 -19.5 -4)"/>
+                    <rect x="15" y="-17" width="9" height="22" rx="4.5" fill="#FFF7E8" stroke="#1B2436" stroke-width="2" transform="rotate(-38 19.5 -6)"/>
+                    <rect x="-11" y="10" width="10" height="20" rx="5" fill="#FFF7E8" stroke="#1B2436" stroke-width="2" transform="rotate(10 -6 20)"/>
+                    <rect x="1" y="10" width="10" height="20" rx="5" fill="#FFF7E8" stroke="#1B2436" stroke-width="2" transform="rotate(-8 6 20)"/>
+                    <rect x="-12" y="-18" width="24" height="32" rx="10" fill="#FFF7E8" stroke="#1B2436" stroke-width="2"/>
+                    <rect x="-5" y="-8" width="10" height="9" rx="2" fill="#F3C969" stroke="#1B2436" stroke-width="1.4"/>
+                    <circle cx="0" cy="-4" r="1.6" fill="#D95D4E"/>
+                    <circle cx="0" cy="-27" r="14" fill="#FFF7E8" stroke="#1B2436" stroke-width="2"/>
+                    <ellipse cx="1" cy="-27" rx="9.5" ry="8" fill="#1B315E" stroke="#1B2436" stroke-width="1.6"/>
+                    <path d="M-4 -31 Q1 -34 6 -31" fill="none" stroke="#9FD3F5" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+                  </g>
+                </g>
+              </svg>
+              <div class="esc-hud">
+                <div class="esc-timer-row">
+                  <span class="esc-timer" id="escTime">15.0 s</span>
+                  <span class="esc-timer-lbl" data-i18n="timerLabel">Consciousness timer</span>
+                </div>
+                <div class="esc-bar" id="escBarTrack" role="progressbar" aria-label="Consciousness timer" aria-valuemin="0" aria-valuemax="15" aria-valuenow="15"><i id="escBarFill"></i></div>
+                <p class="esc-timer-note" data-i18n="timerNote">~12–15 s of useful consciousness in hard vacuum (NASA GSFC)</p>
+              </div>
+            </div>
+
+            <div class="esc-play">
+              <div class="esc-intro" id="escIntro">
+                <p data-i18n="escIntroText">You are outside the airlock with no tether. The clock starts at 15 s the moment you press Start. Answer fast — and answer smart.</p>
+                <button type="button" class="btn-primary big" id="escStartBtn" data-i18n="escStart">Start the 15-second escape ▶</button>
+              </div>
+              <div class="esc-question" id="escQuestion" hidden>
+                <div class="esc-step-row">
+                  <span class="esc-step" id="escStep">STEP 1 / 3</span>
+                  <span class="esc-dots" id="escDots" aria-hidden="true"><i class="esc-dot now"></i><i class="esc-dot"></i><i class="esc-dot"></i></span>
+                </div>
+                <h4 class="esc-q" id="escQText"></h4>
+                <div class="esc-options">
+                  <button type="button" class="esc-opt" data-slot="0"></button>
+                  <button type="button" class="esc-opt" data-slot="1"></button>
+                </div>
+                <p class="esc-feedback" id="escFeedback" role="status"></p>
+              </div>
+              <div class="esc-result" id="escResult" hidden>
+                <span class="esc-res-tag" id="escResTag"></span>
+                <h4 class="esc-res-title" id="escResTitle"></h4>
+                <p class="esc-res-sub" id="escResSub"></p>
+                <ul class="esc-review" id="escReview"></ul>
+                <div class="game-actions">
+                  <button type="button" class="btn-primary" id="escAgainBtn" data-i18n="escAgain">Play Again</button>
+                  <button type="button" class="btn-ghost" id="escCopyBtn">Copy Score</button>
+                </div>
+              </div>
+            </div>
+
+            <footer class="sources game-sources">
+              <strong data-i18n="srcLabel">Sources</strong> ·
+              <a href="https://imagine.gsfc.nasa.gov/ask_astro/answers/970603.inc" target="_blank" rel="noopener">NASA GSFC · Ask an Astrophysicist</a> ·
+              <a href="https://www.nasa.gov/wp-content/uploads/2023/05/dressing-for-altitude-nov-2017.pdf" target="_blank" rel="noopener">NASA · Why Do We Really Need Pressure Suits? (2017)</a> ·
+              <a href="https://www.scientificamerican.com/article/survival-in-space-unprotected-possible/" target="_blank" rel="noopener">Scientific American (2008)</a>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <div class="footer-cta">
@@ -1209,7 +1644,81 @@ const COPY = {
     btnFalse: 'False',
     srcLabel: 'Sources',
     ctaText: 'New papercraft "What If?" experiments drop every Tue & Fri on Instagram.',
-    ctaBtn: 'Follow @0mpa_l00mpa'
+    ctaBtn: 'Follow @0mpa_l00mpa',
+    labShort: 'Interactive Lab',
+    labKicker: 'INTERACTIVE LAB · PLAY THE PHYSICS',
+    labTitle: 'Playable Science Lab',
+    labSub: 'Two hands-on mini-games built on the same verified physics as EP.01 & EP.02 — 100% original papercraft code, no trackers, no outside engines.',
+    soundOn: 'Sound: On',
+    soundOff: 'Sound: Off',
+    g1Kicker: 'GAME 01 · SQUARE-CUBE LAW',
+    g1Title: 'Scale Lab',
+    g1Sub: 'Slide from ant size to giant size — watch height, skin area, mass, strength and heat loss change with the square-cube law.',
+    g1SliderAria: 'Scale multiplier (0.01× to 10×)',
+    g1SvgTitle: 'Scale Lab: a papercraft figure beside a cabin, an apple and a water drop that stay fixed at their real sizes',
+    g1CamNote: 'The camera auto-fits to your size — the cabin, apple and water drop stay fixed at their true sizes.',
+    bAnt: 'Ant Scale',
+    bToy: 'Toy Scale',
+    bHuman: 'Human Scale',
+    bHouse: 'House-Sized',
+    bGiant: 'Skyscraper Giant',
+    inAnt: 'At ant scale, one water drop (about 4 mm) reaches your knee — and surface tension (72.8 mN/m) pulls like glue.',
+    inToy: 'An apple is now about as tall as you are. Tiny bodies are light for their size, so air drag slows every fall.',
+    inHuman: 'Baseline: a 1.8 m human. A skydiver falling spread-eagle tops out around 200 km/h.',
+    inHouse: 'You now tower over a small cabin. Mass is ×125, but your muscle strength is only ×25.',
+    inGiant: "Giant step! Mass is ×1,000 while strength is only ×100 — Haldane's reason giant animals would collapse.",
+    tagExact: 'EXACT MODEL RATIO',
+    tagRef: 'REFERENCE COMPARISON',
+    rHeight: 'Height · L',
+    rArea: 'Skin surface · L²',
+    rMass: 'Volume & mass · L³',
+    rStrength: 'Strength per kg · 1/L',
+    rHeat: 'Heat loss per kg · 1/L',
+    rFall: 'Fall speed · terminal velocity (qualitative)',
+    fAntVal: '≤ 7.2 km/h',
+    fAntNote: 'Ant-scale upper estimate (2 m/s) — landing feels like stepping off a curb.',
+    fMidVal: 'Slower than a human fall',
+    fMidNote: 'Illustrative comparison: tiny bodies have more surface area per kg, so air drag dominates.',
+    fHumanVal: '~200 km/h',
+    fHumanNote: 'Skydiver in a spread-eagle fall — reference comparison.',
+    fGiantVal: 'Faster than a skydiver',
+    fGiantNote: 'No verified measurement for giants — air drag cannot keep up with L³ mass.',
+    copyScale: 'Copy Result',
+    copied: 'Copied!',
+    g2Kicker: 'GAME 02 · VACUUM SURVIVAL',
+    g2Title: '15s Space Escape',
+    g2Sub: 'Your suit tether snaps and you are in vacuum. You have about 15 seconds of useful consciousness — make 3 right calls before the timer runs out.',
+    escIntroText: 'You are outside the airlock with no tether. The clock starts at 15 s the moment you press Start. Answer fast — and answer smart.',
+    escStart: 'Start the 15-second escape ▶',
+    timerLabel: 'Consciousness timer',
+    timerNote: '~12–15 s of useful consciousness in hard vacuum (NASA GSFC)',
+    q1: '1 · What do you do with your breath?',
+    q1a: 'Exhale calmly through your mouth',
+    q1b: 'Hold your breath tight',
+    q1ok: 'Right! Exhaling lets the air out so it cannot expand and tear your lungs.',
+    q1bad: 'Risky! Outside pressure is zero, so trapped air expands fast and can tear delicate lung tissue.',
+    q2: "2 · Your hand feels puffy and your tongue tingles. What's happening?",
+    q2a: 'Ebullism — lower pressure drops the boiling point; my skin still holds me together',
+    q2b: "I'm about to explode like in a movie!",
+    q2ok: 'Right! Water vapor fizzles under the skin (ebullism), but skin and blood vessels stay strong and blood stays liquid.',
+    q2bad: 'Myth! Skin and connective tissue hold you together, and vessel pressure keeps blood liquid. Saliva fizzing is the real clue.',
+    q3: "3 · About 5 seconds left. What's your priority?",
+    q3a: 'Reach the airlock or trigger my rescue beacon',
+    q3b: 'Panic and wave my arms to stay warm',
+    q3ok: 'Right! Fast repressurization is everything — the 1965 technician woke up 27 s later, otherwise unharmed.',
+    q3bad: 'Myth! Vacuum has almost no air to carry heat away, so you do not snap-freeze. Fast rescue is far more urgent.',
+    resWinTitle: 'Rescued in 27 s — just like the 1965 NASA test!',
+    resWinSub: 'All 3 calls right in {t} s. Calm made the difference.',
+    resPartialTitleOne: 'Rescued — but 1 risky call',
+    resPartialTitleMany: 'Rescued — but {n} risky calls',
+    resPartialSub: 'The rescue crew pulled you back in time. Review the science below.',
+    resTimeoutTitle: 'Out of time — you blacked out at 15 s',
+    resTimeoutSub: 'Your last memory: saliva fizzing on your tongue — just like the 1965 NASA technician. Repressurization woke him 27 s later, otherwise unharmed.',
+    tagWin: 'SURVIVED · 3 / 3',
+    tagLesson: 'LESSON UNLOCKED',
+    escMissed: 'Missed: ',
+    escAgain: 'Play Again',
+    escCopy: 'Copy Score'
   },
   ko: {
     slides: [
@@ -1285,7 +1794,81 @@ const COPY = {
     btnFalse: 'X · 아니에요',
     srcLabel: '참고 자료',
     ctaText: '새로운 종이공예 ‘만약에’ 실험은 매주 화·금 인스타그램에 올라와요.',
-    ctaBtn: '@0mpa_l00mpa 팔로우하기'
+    ctaBtn: '@0mpa_l00mpa 팔로우하기',
+    labShort: '인터랙티브 실험실',
+    labKicker: '인터랙티브 실험실 · 과학을 직접 눌러 보세요',
+    labTitle: '만지고 노는 과학 실험실',
+    labSub: '1화·2화에서 검증한 바로 그 과학 원리로 만든 두 가지 미니 게임. 100% 직접 만든 종이공예 코드, 추적기·외부 엔진 없음.',
+    soundOn: '소리: 켜짐',
+    soundOff: '소리: 꺼짐',
+    g1Kicker: '게임 01 · 제곱-세제곱 법칙',
+    g1Title: '스케일 랩',
+    g1Sub: '개미만 한 크기부터 거인 크기까지 슬라이더를 움직이며 키, 피부 면적, 무게, 힘, 열 손실이 어떻게 바뀌는지 지켜보세요.',
+    g1SliderAria: '크기 배율 (0.01× ~ 10×)',
+    g1SvgTitle: '스케일 랩: 실제 크기로 고정된 오두막·사과·물방울 옆에 서는 종이공예 캐릭터',
+    g1CamNote: '카메라는 내 몸 크기에 맞춰 따라가요 — 오두막·사과·물방울은 실제 크기 그대로 고정!',
+    bAnt: '개미 크기',
+    bToy: '장난감 크기',
+    bHuman: '사람 크기',
+    bHouse: '집만 한 크기',
+    bGiant: '마천루 거인',
+    inAnt: '개미만큼 작아지면 물 한 방울(약 4 mm)이 무릎 높이만 하고, 표면장력(72.8 mN/m)이 본드처럼 달라붙어요.',
+    inToy: '사과가 이제 내 키만 해요. 몸집에 비해 가벼워서 공기 저항이 낙하를 아주 천천히 만들어요.',
+    inHuman: '기준: 키 1.8 m 사람. 엎드려 낙하하는 스카이다이버는 시속 약 200 km/h에서 더 빨라지지 않아요.',
+    inHouse: '이제 작은 오두막보다 커요. 무게는 125배지만 근육의 힘은 25배뿐이에요.',
+    inGiant: '거인 걸음! 무게는 1,000배지만 힘은 100배뿐 — Haldane이 거대 동물은 주저앉는다고 한 이유예요.',
+    tagExact: '정확한 모델 비율',
+    tagRef: '참고 비교',
+    rHeight: '키 · L',
+    rArea: '피부 면적 · L²',
+    rMass: '부피·무게 · L³',
+    rStrength: '몸무게당 힘 · 1/L',
+    rHeat: '몸무게당 열 손실 · 1/L',
+    rFall: '낙하 속도 · 종단속도 (정성 비교)',
+    fAntVal: '≤ 7.2 km/h',
+    fAntNote: '개미 크기 상한 추정(2 m/s) — 연석에서 내려서는 정도의 착지예요.',
+    fMidVal: '사람보다 훨씬 느린 낙하',
+    fMidNote: '참고 비교: 몸집이 작을수록 몸무게당 표면적이 커서 공기 저항이 지배해요.',
+    fHumanVal: '~200 km/h',
+    fHumanNote: '엎드려 낙하하는 스카이다이버 기준 비교예요.',
+    fGiantVal: '스카이다이버보다 빠름',
+    fGiantNote: '거인 크기의 검증된 수치는 없어요 — 공기 저항이 L³ 무게를 따라가지 못해요.',
+    copyScale: '결과 복사',
+    copied: '복사됨!',
+    g2Kicker: '게임 02 · 진공 생존',
+    g2Title: '15초 우주 탈출',
+    g2Sub: '우주복 연결줄이 끊어지고 진공에 떠 버렸어요. 의식을 유지할 수 있는 건 약 15초 — 타이머가 끝나기 전에 3가지 선택을 해내세요.',
+    escIntroText: '에어록 밖, 연결줄도 없어요. 시작을 누르는 순간 15초 타이머가 흐릅니다. 빠르고, 정확하게!',
+    escStart: '15초 탈출 시작 ▶',
+    timerLabel: '의식 유지 타이머',
+    timerNote: '진공에서 의식 유지 약 12~15초 (NASA GSFC)',
+    q1: '1 · 숨은 어떻게 해야 할까?',
+    q1a: '입으로 천천히 숨을 내쉬기',
+    q1b: '숨을 꽉 참기',
+    q1ok: '정답! 숨을 내쉬면 공기가 빠져나가 폐가 팽창해 찢어지는 일을 막아요.',
+    q1bad: '위험! 바깥 기압이 0이라 갇힌 공기가 급격히 팽창해 폐 조직이 찢어질 수 있어요.',
+    q2: '2 · 손이 몽글몽글 부풀고 혀가 얼얼해요. 무슨 일?',
+    q2a: '비등 현상 — 기압이 낮아 끓는점이 내려갔을 뿐, 피부가 몸을 잡아 줘요',
+    q2b: '영화처럼 곧 터지겠다!',
+    q2ok: '정답! 피부 아래 수분이 기체로 변해 부풀지만(비등 현상) 피부와 혈관은 튼튼하고, 혈액은 액체 상태로 버텨요.',
+    q2bad: '오해! 피부와 조직이 몸을 잡아 주고 혈관 압력이 혈액을 액체로 지켜요. 침이 보글거리는 게 진짜 단서죠.',
+    q3: '3 · 5초 정도 남았어요. 최우선은?',
+    q3a: '에어록으로 가거나 구조 신호 보내기',
+    q3b: '허둥대며 팔을 흔들어 몸 녹이기',
+    q3ok: '정답! 빨리 압력을 되찾는 게 전부예요 — 1965년 기술자는 27초 뒤 무사히 깨어났어요.',
+    q3bad: '오해! 진공에는 열을 빼앗을 공기가 거의 없어 순식간에 얼지 않아요. 빠른 구조가 훨씬 급해요.',
+    resWinTitle: '27초 만에 구조 성공 — 1965년 NASA 실험과 똑같아요!',
+    resWinSub: '세 가지 선택 모두 정답, {t}초 만에 성공! 침착함이 살렸어요.',
+    resPartialTitleOne: '구조됐지만 위험한 선택 1개',
+    resPartialTitleMany: '구조됐지만 위험한 선택 {n}개',
+    resPartialSub: '구조대가 제때 끌어냈어요. 아래에서 과학 원리를 확인해 보세요.',
+    resTimeoutTitle: '시간 초과 — 15초 만에 의식을 잃었어요',
+    resTimeoutSub: '마지막 기억은 혀 위의 침이 보글거린 느낌 — 1965년 NASA 기술자와 같아요. 그는 재가압 27초 뒤 다른 이상 없이 깨어났답니다.',
+    tagWin: '생존 성공 · 3 / 3',
+    tagLesson: '교훈 해금',
+    escMissed: '놓친 선택: ',
+    escAgain: '다시 도전',
+    escCopy: '점수 복사'
   }
 };
 
@@ -1319,6 +1902,7 @@ function applyLang(lang) {
   document.title = lang === 'ko'
     ? '옴파 랩 — 종이공예 "만약에?" 과학 실험실'
     : 'Ompa Lab — Tiny Papercraft "What If?" Science';
+  if (typeof syncLabLang === 'function') syncLabLang();
 }
 
 document.getElementById('btnEn').addEventListener('click', () => applyLang('en'));
@@ -1379,11 +1963,12 @@ document.querySelectorAll('.ep-panel').forEach(panel => {
 function episodeFromHash() {
   const h = (location.hash || '').toLowerCase();
   if (h === '#ep01' || h === '#ep-01' || h === '#ep1') return 'ep01';
+  if (h === '#lab' || h === '#games' || h === '#interactive' || h === '#play' || h === '#scalelab' || h === '#spaceescape') return 'lab';
   return 'ep02';
 }
 
 function showEpisode(ep, updateHash) {
-  const target = ep === 'ep01' ? 'ep01' : 'ep02';
+  const target = ep === 'ep01' ? 'ep01' : (ep === 'lab' ? 'lab' : 'ep02');
   currentEp = target;
   document.querySelectorAll('.ep-panel').forEach(panel => {
     const on = panel.getAttribute('data-ep') === target;
@@ -1399,10 +1984,11 @@ function showEpisode(ep, updateHash) {
     pill.setAttribute('aria-selected', on ? 'true' : 'false');
     pill.tabIndex = on ? 0 : -1;
   });
+  if (typeof labSetVisible === 'function') labSetVisible(target === 'lab');
   if (updateHash) {
     try {
       const base = location.pathname + location.search;
-      history.replaceState(null, '', target === 'ep01' ? base + '#ep01' : base);
+      history.replaceState(null, '', target === 'ep01' ? base + '#ep01' : (target === 'lab' ? base + '#lab' : base));
     } catch (e) {}
   }
 }
@@ -1421,6 +2007,547 @@ document.querySelectorAll('.ep-panel video').forEach(v => {
   });
 });
 
+/* ================= 🎮 Interactive Lab · 100% original papercraft mini-games ================= */
+const LAB_URL = 'https://waguwagu111.github.io/ompa_lab-Public/#lab';
+function t(key) {
+  if (COPY[currentLang] && COPY[currentLang][key] !== undefined) return COPY[currentLang][key];
+  return COPY.en[key] || '';
+}
+
+// ---------- optional synthesized sound (Web Audio API tones only, off by default) ----------
+const audio = {
+  ctx: null,
+  on: (function () { try { return localStorage.getItem('ompa_sound') === 'on'; } catch (e) { return false; } })(),
+  ensure() {
+    if (this.ctx) return this.ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) { try { this.ctx = new AC(); } catch (e) { this.ctx = null; } }
+    return this.ctx;
+  },
+  tone(freq, dur, type, gain, delay) {
+    if (!this.on) return;
+    const ctx = this.ensure();
+    if (!ctx) return;
+    try {
+      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      const t0 = ctx.currentTime + (delay || 0);
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type || 'sine';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(gain || 0.03, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t0);
+      o.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  },
+  click() { this.tone(520, 0.05, 'triangle', 0.03, 0); },
+  good() { this.tone(660, 0.09, 'sine', 0.04, 0); this.tone(880, 0.13, 'sine', 0.04, 0.09); },
+  bad() { this.tone(196, 0.2, 'sawtooth', 0.022, 0); },
+  tick() { this.tone(880, 0.035, 'square', 0.016, 0); },
+  win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.16, 'sine', 0.045, i * 0.11)); }
+};
+
+function updateSoundUI() {
+  const btn = document.getElementById('soundToggle');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', audio.on ? 'true' : 'false');
+  const ico = document.getElementById('soundIco');
+  const lbl = document.getElementById('soundLabel');
+  if (ico) ico.textContent = audio.on ? '🔊' : '🔇';
+  if (lbl) lbl.textContent = audio.on ? t('soundOn') : t('soundOff');
+}
+
+// ---------- plain-text clipboard share (no external tracker) ----------
+function legacyCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+function copyPlainText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+  } catch (e) {}
+  return Promise.resolve(legacyCopy(text));
+}
+function flashCopied(btn, baseKey) {
+  btn.classList.add('copied');
+  btn.textContent = t('copied');
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(function () {
+    btn.classList.remove('copied');
+    btn.textContent = t(baseKey);
+  }, 1600);
+}
+
+// ---------- GAME 01 · SCALE LAB ----------
+const scaleState = { L: 1, lStr: '1', badge: '', hVal: '', areaVal: '', massVal: '', strVal: '', heatVal: '', fallVal: '', fallNote: '' };
+let scaleEls = null;
+
+function sig3(x) { return Number(x.toPrecision(3)); }
+function fmtRatio(r) {
+  if (Math.abs(r - 1) < 0.005) return '×1';
+  if (r > 1) return '×' + sig3(r).toLocaleString('en-US');
+  return '÷' + sig3(1 / r).toLocaleString('en-US');
+}
+function fmtL(L) {
+  if (L < 0.1) return String(Math.round(L * 1000) / 1000);
+  return String(Math.round(L * 100) / 100);
+}
+function fmtHeight(cm) {
+  if (cm < 1) return String(Math.round(cm * 100) / 10) + ' mm';
+  if (cm < 100) return String(Math.round(cm * 10) / 10) + ' cm';
+  const m = cm / 100;
+  if (m >= 10) return String(Math.round(m)) + ' m';
+  return String(Math.round(m * 100) / 100) + ' m';
+}
+function scaleBadge(L) {
+  if (L < 0.05) return { key: 'bAnt', emoji: '🐜' };
+  if (L < 0.5) return { key: 'bToy', emoji: '🧸' };
+  if (L < 2) return { key: 'bHuman', emoji: '🧑' };
+  if (L < 6) return { key: 'bHouse', emoji: '🏠' };
+  return { key: 'bGiant', emoji: '🏙️' };
+}
+function scaleInsightKey(L) {
+  if (L < 0.05) return 'inAnt';
+  if (L < 0.5) return 'inToy';
+  if (L < 2) return 'inHuman';
+  if (L < 6) return 'inHouse';
+  return 'inGiant';
+}
+function scaleFallKeys(L) {
+  if (L <= 0.05) return { val: 'fAntVal', note: 'fAntNote' };
+  if (L < 0.5) return { val: 'fMidVal', note: 'fMidNote' };
+  if (L <= 2) return { val: 'fHumanVal', note: 'fHumanNote' };
+  return { val: 'fGiantVal', note: 'fGiantNote' };
+}
+
+function initScaleLab() {
+  const range = document.getElementById('scaleRange');
+  const svg = document.getElementById('scaleSvg');
+  scaleEls = {
+    range: range,
+    svg: svg,
+    world: document.getElementById('scaleWorld'),
+    figure: document.getElementById('scaleFigure'),
+    badgeName: document.getElementById('scaleBadgeName'),
+    badgeMul: document.getElementById('scaleBadgeMul'),
+    insight: document.getElementById('scaleInsight'),
+    barLine: document.getElementById('scaleBarLine'),
+    barA: document.getElementById('scaleBarTickA'),
+    barB: document.getElementById('scaleBarTickB'),
+    barText: document.getElementById('scaleBarText'),
+    hVal: document.getElementById('rHeightVal'), hSub: document.getElementById('rHeightSub'),
+    areaVal: document.getElementById('rAreaVal'), areaSub: document.getElementById('rAreaSub'),
+    massVal: document.getElementById('rMassVal'), massSub: document.getElementById('rMassSub'),
+    strVal: document.getElementById('rStrVal'), strSub: document.getElementById('rStrSub'),
+    heatVal: document.getElementById('rHeatVal'), heatSub: document.getElementById('rHeatSub'),
+    fallVal: document.getElementById('rFallVal'), fallNote: document.getElementById('rFallNote'),
+    presets: Array.prototype.slice.call(document.querySelectorAll('#scaleLab .preset-chip')),
+    copyBtn: document.getElementById('copyScaleBtn')
+  };
+  // Keep papercut ink lines crisp at every zoom (works even when CSS vector-effect is ignored)
+  svg.querySelectorAll('[stroke]').forEach(function (el) { el.setAttribute('vector-effect', 'non-scaling-stroke'); });
+  range.addEventListener('input', updateScaleLab);
+  scaleEls.presets.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const p = parseFloat(btn.getAttribute('data-preset'));
+      range.value = String(Math.log10(p));
+      audio.click();
+      updateScaleLab();
+    });
+  });
+  scaleEls.copyBtn.addEventListener('click', function () {
+    copyPlainText(scaleShareText()).then(function () { flashCopied(scaleEls.copyBtn, 'copyScale'); });
+  });
+  updateScaleLab();
+}
+
+function updateScaleLab() {
+  if (!scaleEls) return;
+  const v = parseFloat(scaleEls.range.value);
+  const L = Math.pow(10, v);
+  const s = 122 / (180 * L); // viewBox units per real centimetre (camera follows the figure)
+  scaleEls.world.setAttribute('transform', 'translate(100 200) scale(' + s.toFixed(6) + ')');
+  scaleEls.figure.setAttribute('transform', 'scale(' + (1.8 * L).toFixed(6) + ')');
+
+  const lStr = fmtL(L);
+  const b = scaleBadge(L);
+  scaleEls.badgeName.textContent = b.emoji + ' ' + t(b.key);
+  scaleEls.badgeMul.textContent = lStr + '×';
+
+  const hCm = 180 * L;
+  const hVal = fmtHeight(hCm);
+  const areaVal = fmtRatio(L * L);
+  const massVal = fmtRatio(L * L * L);
+  const strVal = fmtRatio(1 / L);
+  const heatVal = fmtRatio(1 / L);
+  const fk = scaleFallKeys(L);
+  const fallVal = t(fk.val);
+  const fallNote = t(fk.note);
+
+  scaleEls.hVal.textContent = hVal;
+  scaleEls.hSub.textContent = '180 cm × ' + lStr;
+  scaleEls.areaVal.textContent = areaVal;
+  scaleEls.areaSub.textContent = 'L² = ' + lStr + '²';
+  scaleEls.massVal.textContent = massVal;
+  scaleEls.massSub.textContent = 'L³ = ' + lStr + '³';
+  scaleEls.strVal.textContent = strVal;
+  scaleEls.strSub.textContent = '1 / ' + lStr;
+  scaleEls.heatVal.textContent = heatVal;
+  scaleEls.heatSub.textContent = '1 / ' + lStr;
+  scaleEls.fallVal.textContent = fallVal;
+  scaleEls.fallNote.textContent = fallNote;
+  scaleEls.insight.textContent = t(scaleInsightKey(L));
+
+  scaleEls.presets.forEach(function (btn) {
+    const pv = Math.log10(parseFloat(btn.getAttribute('data-preset')));
+    const on = Math.abs(v - pv) < 0.002;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
+  // live scale bar, always accurate to the current camera zoom
+  const candidates = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
+  let len = candidates[candidates.length - 1];
+  for (let i = 0; i < candidates.length; i++) {
+    if (candidates[i] * s >= 46) { len = candidates[i]; break; }
+  }
+  const px = Math.max(6, Math.min(328, len * s));
+  const x2 = 344;
+  const x1 = x2 - px;
+  scaleEls.barLine.setAttribute('x1', x1.toFixed(1));
+  scaleEls.barLine.setAttribute('x2', String(x2));
+  scaleEls.barA.setAttribute('x1', x1.toFixed(1));
+  scaleEls.barA.setAttribute('x2', x1.toFixed(1));
+  scaleEls.barB.setAttribute('x1', String(x2));
+  scaleEls.barB.setAttribute('x2', String(x2));
+  const barLbl = len < 1 ? (Math.round(len * 100) / 10) + ' mm' : (len < 100 ? len + ' cm' : (len / 100) + ' m');
+  scaleEls.barText.textContent = barLbl;
+
+  scaleEls.range.setAttribute('aria-valuetext', lStr + '× — ' + t(b.key));
+
+  scaleState.L = L;
+  scaleState.lStr = lStr;
+  scaleState.badge = t(b.key);
+  scaleState.hVal = hVal;
+  scaleState.areaVal = areaVal;
+  scaleState.massVal = massVal;
+  scaleState.strVal = strVal;
+  scaleState.heatVal = heatVal;
+  scaleState.fallVal = fallVal;
+  scaleState.fallNote = fallNote;
+}
+
+function scaleShareText() {
+  const st = scaleState;
+  if (currentLang === 'ko') {
+    return '옴파 랩 · 스케일 랩 | ' + st.badge + ' ' + st.lStr + '× | 키 ' + st.hVal + ' | 피부 면적 ' + st.areaVal + ' | 부피·무게 ' + st.massVal + ' | 몸무게당 힘 ' + st.strVal + ' | 몸무게당 열 손실 ' + st.heatVal + ' | 낙하 속도: ' + st.fallVal + ' (' + st.fallNote + ') | ' + LAB_URL;
+  }
+  return 'Ompa Lab · Scale Lab | ' + st.badge + ' ' + st.lStr + '× | Height ' + st.hVal + ' | Skin area ' + st.areaVal + ' | Mass ' + st.massVal + ' | Strength per kg ' + st.strVal + ' | Heat loss per kg ' + st.heatVal + ' | Fall speed: ' + st.fallVal + ' (' + st.fallNote + ') | ' + LAB_URL;
+}
+
+// ---------- GAME 02 · 15s SPACE ESCAPE ----------
+const ESC_STEPS = [
+  { q: 'q1', optRight: 'q1a', optWrong: 'q1b', expRight: 'q1ok', expWrong: 'q1bad' },
+  { q: 'q2', optRight: 'q2a', optWrong: 'q2b', expRight: 'q2ok', expWrong: 'q2bad' },
+  { q: 'q3', optRight: 'q3a', optWrong: 'q3b', expRight: 'q3ok', expWrong: 'q3bad' }
+];
+const ESC_TOTAL = 15;
+const esc = {
+  state: 'intro',
+  remaining: ESC_TOTAL,
+  feedbackLeft: 0,
+  step: 0,
+  answers: [null, null, null],
+  orders: [['right', 'wrong'], ['right', 'wrong'], ['right', 'wrong']],
+  raf: 0,
+  lastTs: 0,
+  outcome: null,
+  lastUsed: 0,
+  rightCount: 0,
+  visible: false,
+  lastTickSec: ESC_TOTAL
+};
+let escEls = null;
+
+function initSpaceEscape() {
+  escEls = {
+    time: document.getElementById('escTime'),
+    barFill: document.getElementById('escBarFill'),
+    barTrack: document.getElementById('escBarTrack'),
+    intro: document.getElementById('escIntro'),
+    question: document.getElementById('escQuestion'),
+    result: document.getElementById('escResult'),
+    step: document.getElementById('escStep'),
+    dots: document.getElementById('escDots'),
+    qText: document.getElementById('escQText'),
+    opts: Array.prototype.slice.call(document.querySelectorAll('#escQuestion .esc-opt')),
+    feedback: document.getElementById('escFeedback'),
+    resTag: document.getElementById('escResTag'),
+    resTitle: document.getElementById('escResTitle'),
+    resSub: document.getElementById('escResSub'),
+    review: document.getElementById('escReview'),
+    startBtn: document.getElementById('escStartBtn'),
+    againBtn: document.getElementById('escAgainBtn'),
+    copyBtn: document.getElementById('escCopyBtn')
+  };
+  escEls.startBtn.addEventListener('click', escStart);
+  escEls.againBtn.addEventListener('click', escStart);
+  escEls.opts.forEach(function (btn) {
+    btn.addEventListener('click', function () { escAnswer(btn.getAttribute('data-kind')); });
+  });
+  escEls.copyBtn.addEventListener('click', function () {
+    copyPlainText(escShareText()).then(function () { flashCopied(escEls.copyBtn, 'escCopy'); });
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      escCancelLoop();
+    } else if (esc.visible && (esc.state === 'playing' || esc.state === 'feedback') && !esc.raf) {
+      esc.lastTs = 0;
+      esc.raf = requestAnimationFrame(escTick);
+    }
+  });
+  escPaintHUD();
+}
+
+function escCancelLoop() {
+  if (esc.raf) { cancelAnimationFrame(esc.raf); esc.raf = 0; }
+  esc.lastTs = 0;
+}
+function escResume() {
+  escCancelLoop();
+  if (esc.visible && !document.hidden && (esc.state === 'playing' || esc.state === 'feedback')) {
+    esc.lastTs = 0;
+    esc.raf = requestAnimationFrame(escTick);
+  }
+}
+function escStart() {
+  esc.answers = [null, null, null];
+  esc.orders = [0, 1, 2].map(function () { return Math.random() < 0.5 ? ['right', 'wrong'] : ['wrong', 'right']; });
+  esc.step = 0;
+  esc.remaining = ESC_TOTAL;
+  esc.feedbackLeft = 0;
+  esc.outcome = null;
+  esc.lastUsed = 0;
+  esc.rightCount = 0;
+  esc.lastTickSec = ESC_TOTAL;
+  esc.state = 'playing';
+  escEls.intro.hidden = true;
+  escEls.result.hidden = true;
+  escEls.question.hidden = false;
+  escPaintHUD();
+  escPaintStep();
+  audio.click();
+  escResume();
+}
+function escTick(ts) {
+  esc.raf = 0;
+  if (!esc.visible || document.hidden) return;
+  if (esc.state !== 'playing' && esc.state !== 'feedback') return;
+  if (!esc.lastTs) esc.lastTs = ts;
+  let dt = (ts - esc.lastTs) / 1000;
+  esc.lastTs = ts;
+  if (dt < 0) dt = 0;
+  if (dt > 0.5) dt = 0.5; // a stalled/background frame should not eat the whole clock
+  esc.remaining = Math.max(0, esc.remaining - dt);
+  if (audio.on && esc.remaining > 0 && esc.remaining <= 5) {
+    const sec = Math.ceil(esc.remaining);
+    if (sec !== esc.lastTickSec) { esc.lastTickSec = sec; audio.tick(); }
+  }
+  escPaintHUD();
+  if (esc.remaining <= 0) { escFinish(true); return; }
+  if (esc.state === 'feedback') {
+    esc.feedbackLeft -= dt;
+    if (esc.feedbackLeft <= 0) {
+      if (esc.step >= ESC_STEPS.length - 1) { escFinish(false); return; }
+      esc.step += 1;
+      esc.state = 'playing';
+      escPaintStep();
+    }
+  }
+  esc.raf = requestAnimationFrame(escTick);
+}
+function escAnswer(kind) {
+  if (esc.state !== 'playing' || (kind !== 'right' && kind !== 'wrong')) return;
+  esc.answers[esc.step] = kind;
+  esc.lastUsed = Math.round((ESC_TOTAL - esc.remaining) * 10) / 10;
+  esc.state = 'feedback';
+  esc.feedbackLeft = 1.15;
+  escPaintStep();
+  if (kind === 'right') audio.good(); else audio.bad();
+}
+function escFinish(timedOut) {
+  escCancelLoop();
+  esc.state = 'result';
+  if (timedOut) esc.remaining = 0;
+  esc.rightCount = esc.answers.filter(function (a) { return a === 'right'; }).length;
+  esc.outcome = timedOut ? 'timeout' : (esc.rightCount === ESC_STEPS.length ? 'win' : 'partial');
+  escPaintHUD();
+  escEls.intro.hidden = true;
+  escEls.question.hidden = true;
+  escEls.result.hidden = false;
+  escPaintResult();
+  if (esc.outcome === 'win') audio.win(); else audio.bad();
+}
+function escPaintHUD() {
+  if (!escEls) return;
+  const inIntro = esc.state === 'intro';
+  const rem = inIntro ? ESC_TOTAL : Math.max(0, esc.remaining);
+  escEls.time.textContent = rem.toFixed(1) + ' s';
+  escEls.barFill.style.width = Math.max(0, Math.min(100, (rem / ESC_TOTAL) * 100)) + '%';
+  const low = !inIntro && rem <= 5.0;
+  escEls.time.classList.toggle('low', low);
+  escEls.barFill.classList.toggle('low', low);
+  escEls.barTrack.setAttribute('aria-valuenow', rem.toFixed(1));
+}
+function escPaintStep() {
+  if (!escEls) return;
+  const st = ESC_STEPS[esc.step];
+  escEls.step.textContent = currentLang === 'ko' ? ('단계 ' + (esc.step + 1) + ' / 3') : ('STEP ' + (esc.step + 1) + ' / 3');
+  Array.prototype.slice.call(escEls.dots.children).forEach(function (dot, i) {
+    dot.className = 'esc-dot' + (esc.answers[i] !== null ? ' done' : (i === esc.step ? ' now' : ''));
+  });
+  escEls.qText.textContent = t(st.q);
+  const order = esc.orders[esc.step];
+  escEls.opts.forEach(function (btn, i) {
+    const kind = order[i];
+    btn.setAttribute('data-kind', kind);
+    btn.textContent = t(kind === 'right' ? st.optRight : st.optWrong);
+    btn.classList.remove('right', 'wrong');
+    btn.disabled = esc.state === 'feedback';
+    if (esc.state === 'feedback') {
+      if (kind === 'right') btn.classList.add('right');
+      else if (esc.answers[esc.step] === 'wrong') btn.classList.add('wrong');
+    }
+  });
+  if (esc.state === 'feedback') {
+    const chosen = esc.answers[esc.step];
+    escEls.feedback.textContent = t(chosen === 'right' ? st.expRight : st.expWrong);
+    escEls.feedback.className = 'esc-feedback show ' + (chosen === 'right' ? 'ok' : 'bad');
+  } else {
+    escEls.feedback.className = 'esc-feedback';
+    escEls.feedback.textContent = '';
+  }
+}
+function escPaintResult() {
+  if (!escEls) return;
+  let title, sub, tagCls, tagTxt;
+  if (esc.outcome === 'win') {
+    title = t('resWinTitle');
+    sub = t('resWinSub').replace('{t}', esc.lastUsed.toFixed(1));
+    tagCls = 'win';
+    tagTxt = t('tagWin');
+  } else if (esc.outcome === 'partial') {
+    const n = ESC_STEPS.length - esc.rightCount;
+    title = n === 1 ? t('resPartialTitleOne') : t('resPartialTitleMany').replace('{n}', String(n));
+    sub = t('resPartialSub');
+    tagCls = 'lesson';
+    tagTxt = t('tagLesson');
+  } else {
+    title = t('resTimeoutTitle');
+    sub = t('resTimeoutSub');
+    tagCls = 'lesson';
+    tagTxt = t('tagLesson');
+  }
+  escEls.resTag.className = 'esc-res-tag ' + tagCls;
+  escEls.resTag.textContent = tagTxt;
+  escEls.resTitle.textContent = title;
+  escEls.resSub.textContent = sub;
+  while (escEls.review.firstChild) escEls.review.removeChild(escEls.review.firstChild);
+  ESC_STEPS.forEach(function (st, i) {
+    const ans = esc.answers[i];
+    let cls, ico, head, exp;
+    if (ans === 'right') { cls = 'rv-right'; ico = '✓'; head = t(st.optRight); exp = t(st.expRight); }
+    else if (ans === 'wrong') { cls = 'rv-wrong'; ico = '✗'; head = t(st.optWrong); exp = t(st.expWrong); }
+    else { cls = 'rv-skip'; ico = '–'; head = t('escMissed') + t(st.optRight); exp = t(st.expRight); }
+    const li = document.createElement('li');
+    li.className = cls;
+    const icoEl = document.createElement('span');
+    icoEl.className = 'rv-ico';
+    icoEl.setAttribute('aria-hidden', 'true');
+    icoEl.textContent = ico;
+    const body = document.createElement('div');
+    const bEl = document.createElement('b');
+    bEl.textContent = head;
+    const sEl = document.createElement('span');
+    sEl.textContent = exp;
+    body.appendChild(bEl);
+    body.appendChild(sEl);
+    li.appendChild(icoEl);
+    li.appendChild(body);
+    escEls.review.appendChild(li);
+  });
+}
+function escShareText() {
+  const rc = esc.rightCount;
+  let s = currentLang === 'ko' ? ('옴파 랩 · 15초 우주 탈출 | 정답 ' + rc + '/3') : ('Ompa Lab · 15s Space Escape | ' + rc + '/3 right');
+  if (esc.outcome === 'win') s += currentLang === 'ko' ? (' · ' + esc.lastUsed.toFixed(1) + '초 만에 성공') : (' · finished in ' + esc.lastUsed.toFixed(1) + ' s');
+  else if (esc.outcome === 'timeout') s += currentLang === 'ko' ? ' · 15초 초과(의식 상실)' : ' · ran out of time at 15 s';
+  s += ' | "' + escEls.resTitle.textContent + '" | ' + LAB_URL;
+  return s;
+}
+
+// ---------- visibility + language sync ----------
+function labSetVisible(v) {
+  esc.visible = !!v;
+  if (esc.visible) {
+    if ((esc.state === 'playing' || esc.state === 'feedback') && !esc.raf) {
+      esc.lastTs = 0;
+      esc.raf = requestAnimationFrame(escTick);
+    }
+  } else {
+    escCancelLoop();
+  }
+}
+function syncLabLang() {
+  updateSoundUI();
+  if (scaleEls) {
+    updateScaleLab();
+    clearTimeout(scaleEls.copyBtn._copyTimer);
+    scaleEls.copyBtn.classList.remove('copied');
+    scaleEls.copyBtn.textContent = t('copyScale');
+  }
+  if (escEls) {
+    if (esc.state === 'playing' || esc.state === 'feedback') escPaintStep();
+    else if (esc.state === 'result') escPaintResult();
+    clearTimeout(escEls.copyBtn._copyTimer);
+    escEls.copyBtn.classList.remove('copied');
+    escEls.copyBtn.textContent = t('escCopy');
+  }
+}
+function initLab() {
+  initScaleLab();
+  initSpaceEscape();
+  const sndBtn = document.getElementById('soundToggle');
+  if (sndBtn) {
+    sndBtn.addEventListener('click', function () {
+      audio.on = !audio.on;
+      store.set('ompa_sound', audio.on ? 'on' : 'off');
+      updateSoundUI();
+      if (audio.on) audio.click();
+    });
+  }
+  updateSoundUI();
+  labSetVisible(!document.getElementById('panelLab').hidden);
+}
+
+initLab();
 applyLang(currentLang);
 showEpisode(episodeFromHash(), false);
 </script>
