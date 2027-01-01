@@ -176,7 +176,7 @@ body {
 
 .shelf {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 22px;
 }
@@ -202,12 +202,6 @@ body {
   color: var(--ink);
   border-color: var(--gold);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
-}
-
-.ep-pill.soon {
-  opacity: 0.56;
-  cursor: default;
-  border-style: dashed;
 }
 
 .ep-pill .ep-num {
@@ -266,10 +260,9 @@ body {
   vertical-align: 1px;
 }
 
-.ep-pill:not(.soon):hover { background: rgba(255, 255, 255, 0.16); }
+.ep-pill:hover { background: rgba(255, 255, 255, 0.16); }
 .ep-pill.active:hover { background: var(--paper); }
 .ep-pill:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.ep-pill.soon:hover { background: rgba(255, 255, 255, 0.08); }
 
 /* Video card */
 .video-card {
@@ -771,7 +764,7 @@ body {
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media (min-width: 780px) {
-  .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 }
 
 .ep-pill.lab-pill {
@@ -944,10 +937,6 @@ body {
       <span class="ep-num">EP.02<span class="new-tag">NEW</span></span>
       <span class="ep-name" data-i18n="ep2Short">Shrink to Ant Size?</span>
     </button>
-    <div class="ep-pill soon">
-      <span class="ep-num">EP.03</span>
-      <span class="ep-name" data-i18n="comingSoon">Coming Soon</span>
-    </div>
     <button type="button" class="ep-pill lab-pill" id="tabLab" role="tab" aria-selected="false" aria-controls="panelLab" data-target="lab">
       <span class="ep-num" aria-hidden="true">🎮 PLAY</span>
       <span class="ep-name" data-i18n="labShort">Interactive Lab</span>
@@ -1581,7 +1570,6 @@ const COPY = {
     shelfLabel: 'EXPERIMENTS · EPISODE ARCHIVE',
     ep1Short: 'No Suit in Space?',
     ep2Short: 'Shrink to Ant Size?',
-    comingSoon: 'Coming Soon',
     ep2VideoMetaTitle: 'EP.02 · 34s Reel',
     ep2Headline: 'What if you shrink to ant size?',
     ep2Lead: 'Shrink down to ant size and gravity suddenly feels gentle—while one drop of water turns into a sticky trap. Change your size, and the forces that rule your world change with it.',
@@ -1731,7 +1719,6 @@ const COPY = {
     shelfLabel: '실험실 · 에피소드 아카이브',
     ep1Short: '우주에 맨몸으로 가면?',
     ep2Short: '개미만큼 작아지면?',
-    comingSoon: '다음 화 준비 중',
     ep2VideoMetaTitle: 'EP.02 · 34초 릴스',
     ep2Headline: '만약 개미만큼 작아진다면 어떻게 될까?',
     ep2Lead: '개미만큼 작아지면 중력은 갑자기 얌전해지고, 대신 물 한 방울이 끈적한 덫이 돼요. 몸집이 달라지면 세상을 지배하는 힘도 통째로 바뀝니다.',
